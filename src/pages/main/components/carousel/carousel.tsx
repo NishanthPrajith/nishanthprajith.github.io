@@ -6,6 +6,7 @@ import { CarouselCardItem, ViewerSelection } from '../../../../data/types';
 import { groupGalleryCarouselStacks } from '../../../../utils/group-gallery-carousel-stacks';
 
 const DEFAULT_STACK_GAP_PX = 20;
+const DRAG_CLICK_THRESHOLD_PX = 8;
 
 function parseGapPx(gapValue: string) {
   const gapPx = Number.parseFloat(gapValue.split(' ')[0] ?? '');
@@ -27,11 +28,99 @@ export default function Carousel({
   onItemClick,
   onViewerSelect,
 }: Props) {
+  // Refs
   const trackRef = useRef<HTMLDivElement>(null);
+  const isPointerDown = useRef(false);
+  const pointerStartX = useRef(0);
+  const scrollStartLeft = useRef(0);
+  const didDragRef = useRef(false);
+  const activePointerId = useRef<number | null>(null);
+
   const itemsKey = items.map((item) => item.id).join('|');
+
+  // States
   const [itemStacks, setItemStacks] = useState<CarouselCardItem[][]>(() =>
     items.map((item) => [item])
   );
+  const [isGrabbing, setIsGrabbing] = useState(false);
+
+  const endDrag = () => {
+    isPointerDown.current = false;
+    setIsGrabbing(false);
+  };
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) {
+      return;
+    }
+
+    const container = trackRef.current;
+    if (!container) {
+      return;
+    }
+
+    isPointerDown.current = true;
+    didDragRef.current = false;
+    pointerStartX.current = event.pageX;
+    scrollStartLeft.current = container.scrollLeft;
+    activePointerId.current = event.pointerId;
+
+    const onPointerMove = (moveEvent: PointerEvent) => {
+      if (
+        moveEvent.pointerId !== activePointerId.current ||
+        !isPointerDown.current
+      ) {
+        return;
+      }
+
+      const deltaX = moveEvent.pageX - pointerStartX.current;
+
+      if (Math.abs(deltaX) > DRAG_CLICK_THRESHOLD_PX) {
+        didDragRef.current = true;
+        setIsGrabbing(true);
+      }
+
+      if (!didDragRef.current) {
+        return;
+      }
+
+      moveEvent.preventDefault();
+      container.scrollLeft = scrollStartLeft.current - deltaX;
+    };
+
+    const onPointerEnd = (endEvent: PointerEvent) => {
+      if (endEvent.pointerId !== activePointerId.current) {
+        return;
+      }
+
+      const scrolled = Math.abs(container.scrollLeft - scrollStartLeft.current);
+      if (scrolled > DRAG_CLICK_THRESHOLD_PX) {
+        didDragRef.current = true;
+        setIsGrabbing(true);
+      }
+
+      activePointerId.current = null;
+      endDrag();
+
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerEnd);
+      window.removeEventListener('pointercancel', onPointerEnd);
+    };
+
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerEnd);
+    window.addEventListener('pointercancel', onPointerEnd);
+  };
+
+  const handleClickCapture = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!didDragRef.current) {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+    didDragRef.current = false;
+  };
 
   useLayoutEffect(() => {
     if (variant !== 'photo-gallery') {
@@ -66,8 +155,12 @@ export default function Carousel({
       <div className="carousel">
         <div
           ref={trackRef}
-          className="carousel-track"
-          role="button"
+          className={[
+            'carousel-track',
+            isGrabbing ? 'carousel-track-grabbing' : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
           tabIndex={0}
           data-variant={variant}
           style={
@@ -77,6 +170,8 @@ export default function Carousel({
                 }
               : {}
           }
+          onPointerDown={handlePointerDown}
+          onClickCapture={handleClickCapture}
         >
           {itemStacks.map((stack) => (
             <div

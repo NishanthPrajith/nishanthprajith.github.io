@@ -6,8 +6,8 @@ from PIL import Image, ImageOps
 import exiftool
 from fractions import Fraction
 
-folder_name = "versailles"
-group = "Versailles, FR"
+folder_name = "windsor-castle"
+group = "Windsor Castle, UK"
 
 folder = Path(f"./{folder_name}")
 exts = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff"}
@@ -76,8 +76,10 @@ for i, file_path in enumerate(files, start=1):
             "id": f"{folder_name}-{i}",
             "title": f"Focus: f/{focus}, Focal Length: {focal_length}mm, Shutter Speed: {shutter_speed}s",
             "image": f"/photos/{folder.name}/{new_name.name}",
-            "thumbnail": f"/photos/{folder.name}/thumbs/{new_name.name}",
-            "aspectRatio": aspect_ratio,
+            "photo": {
+                "thumbnail": f"/photos/{folder.name}/thumbs/{new_name.name}",
+                "aspectRatio": aspect_ratio,
+            },
             "group": group,
         }
     )

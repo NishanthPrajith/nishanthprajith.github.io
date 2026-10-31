@@ -58,6 +58,16 @@ export default function ProjectPage({
                 Open Project
               </Button>
             )}
+            {project.additionalLinks?.map((link) => (
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  window.open(link.link, '_blank');
+                }}
+              >
+                {link.text}
+              </Button>
+            ))}
           </div>
         </div>
 

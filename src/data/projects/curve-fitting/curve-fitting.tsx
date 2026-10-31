@@ -60,81 +60,85 @@ export const curveFittingContent: ProjectData[] = [
   },
   {
     type: ProjectContentType.code,
-    htmlContent: dedent(`
-    class MyProgram:
-        def __init__(self, degreesOfPercision, x, actualData, xlabel, ylabel): 
-            '''
-                Constructor that initializes all the variables for future calculations.
-            '''
-            self.xlabel = xlabel
-            self.ylabel = ylabel
-            self.degreesOfPercision = degreesOfPercision
-            
-            # X values of the dataset
-            self.xValues = np.array(x) 
-
-            # Actual values or Y values of the dataset
-            self.actualData = actualData 
-
-            # Natural basis coefficients for the space 𝑊
-            self.Identity = np.identity(self.degreesOfPercision, dtype = int) 
-
-            # Natural basis vectors for the space 𝑊
-            self.w_vectors = np.array([
-                [0 for i in range(len(self.xValues))] for j in range(self.degreesOfPercision)
-            ], dtype = float)
-
-            # Orthogonal basis coefficients for space W
-            self.y_vectors = np.array([
-                [0 for i in range(len(self.xValues))] for j in range(self.degreesOfPercision)
-            ], dtype = float)
-
-            # Orthogonal basis vectors for space W
-            self.y_coef = np.array([
-                [0 for i in range(self.degreesOfPercision)] 
-                for j in range(self.degreesOfPercision)], dtype = float)
-
-            # Projection coefficients of the orthogonal basis projected on to sample W
-            self.projCoef = np.array(
-                [0 for i in range(self.degreesOfPercision)], dtype = float)
-            
-        def __function__(self, constants, x):
-            '''
-            Function that takes in constants vector and an x value integer 
-            thats returns the value tabulated by a polynomial of the form:
-            F(x) = a + bx^2 + cx^3 + dx^4 + ...
-            (Here a, b, c, d are values from the constants a is the 1st constant, 
-            b is the 2nd, c is the 3rd, etc..)
-            ---
-            Returns an int
-            ---
-            '''
-            answer = 0
-            for i in range(len(constants)):
-                # Loops through all the values inside the constants vector 
-                # and calculates the values of the polynomial function
-                answer += constants[i] * (x ** i)
-            return answer
-        
-        def __coefficients_to_vector__(self, constants):
-            '''
-            Returns a numpy array that loops through all the X values in the 
-            dataset and adds the value returned by the polynomial function 
-            ('def __function__') into a numpy array (which is later returned).
-            ---
-            Returns a numpy array
-            ---
-            '''
-            return_list = []
-            for year in self.xValues:
-                # Loops throguh all the values in the X values of the 
-                # dataset and runs the '__function__' on each value.
-                # The return value of '__function__' is then stored inside an array
-                return_list.append(self.__function__(constants, year))
-            return np.array(return_list) # Returns as a numpy array
-
-    ....
-    `),
+    codeData: {
+      content: [
+        'class MyProgram:',
+        '    def __init__(self, degreesOfPercision, x, actualData, xlabel, ylabel):',
+        "        '''",
+        '        Constructor that initializes all the variables for future calculations.',
+        "        '''",
+        '        self.xlabel = xlabel',
+        '        self.ylabel = ylabel',
+        '        self.degreesOfPercision = degreesOfPercision',
+        '',
+        '        # X values of the dataset',
+        '        self.xValues = np.array(x)',
+        '',
+        '        # Actual values or Y values of the dataset',
+        '        self.actualData = actualData',
+        '',
+        '        # Natural basis coefficients for the space 𝑊',
+        '        self.Identity = np.identity(self.degreesOfPercision, dtype = int)',
+        '',
+        '        # Natural basis vectors for the space 𝑊',
+        '        self.w_vectors = np.array([',
+        '            [0 for i in range(len(self.xValues))] for j in range(self.degreesOfPercision)',
+        '        ], dtype = float)',
+        '',
+        '        # Orthogonal basis coefficients for space W',
+        '        self.y_vectors = np.array([',
+        '            [0 for i in range(len(self.xValues))] for j in range(self.degreesOfPercision)',
+        '        ], dtype = float)',
+        '',
+        '        # Orthogonal basis vectors for space W',
+        '        self.y_coef = np.array([',
+        '            [0 for i in range(self.degreesOfPercision)]',
+        '            for j in range(self.degreesOfPercision)',
+        '        ], dtype = float)',
+        '',
+        '        # Projection coefficients of the orthogonal basis projected on to sample W',
+        '        self.projCoef = np.array(',
+        '            [0 for i in range(self.degreesOfPercision)], dtype = float)',
+        '',
+        '    def __function__(self, constants, x):',
+        "        '''",
+        '        Function that takes in constants vector and an x value integer',
+        '        thats returns the value tabulated by a polynomial of the form:',
+        '        F(x) = a + bx^2 + cx^3 + dx^4 + ...',
+        '        (Here a, b, c, d are values from the constants a is the 1st constant,',
+        '        b is the 2nd, c is the 3rd, etc..)',
+        '        ---',
+        '        Returns an int',
+        '        ---',
+        "        '''",
+        '        answer = 0',
+        '        for i in range(len(constants)):',
+        '            # Loops through all the values inside the constants vector',
+        '            # and calculates the values of the polynomial function',
+        '            answer += constants[i] * (x ** i)',
+        '        return answer',
+        '',
+        '    def __coefficients_to_vector__(self, constants):',
+        "        '''",
+        '        Returns a numpy array that loops through all the X values in the',
+        '        dataset and adds the value returned by the polynomial function',
+        "        ('def __function__') into a numpy array (which is later returned).",
+        '        ---',
+        '        Returns a numpy array',
+        '        ---',
+        "        '''",
+        '        return_list = []',
+        '        for year in self.xValues:',
+        '            # Loops throguh all the values in the X values of the',
+        "            # dataset and runs the '__function__' on each value.",
+        "            # The return value of '__function__' is then stored inside an array",
+        '            return_list.append(self.__function__(constants, year))',
+        '        return np.array(return_list) # Returns as a numpy array',
+        '',
+        '    ....',
+      ],
+      language: 'python',
+    },
   },
   {
     type: ProjectContentType.text,

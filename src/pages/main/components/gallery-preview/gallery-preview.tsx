@@ -31,7 +31,7 @@ function getTargetRect(aspectRatio: number) {
     viewportWidth - horizontalPadding * 2
   );
   const maxHeight =
-    viewportHeight * 0.85 - horizontalPadding * 2 - captionSpace;
+    viewportHeight * 0.92 - horizontalPadding * 2 - captionSpace;
 
   let width = maxWidth;
   let height = width / aspectRatio;
@@ -316,6 +316,7 @@ export function GalleryPreview({
       data-visible={isVisible ? 'true' : undefined}
       role="dialog"
       aria-modal="true"
+      style={{ cursor: 'zoom-out' }}
     >
       <button
         ref={scrimRef}
@@ -325,7 +326,7 @@ export function GalleryPreview({
         onClick={runCloseAnimation}
       />
 
-      <div className="gallery-viewer-stage">
+      <div className="gallery-viewer-stage" onClick={runCloseAnimation}>
         <div ref={cardRef} className="gallery-viewer-card">
           <div className="gallery-viewer-media">
             <img

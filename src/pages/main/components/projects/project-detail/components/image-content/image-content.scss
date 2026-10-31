@@ -1,6 +1,17 @@
 .image-container {
   display: flex;
   justify-content: center;
+  align-items: center;
   column-gap: 2rem;
-  background-color: var(--black-color);
+  background-color: rgb(217, 205, 204);
+  overflow: hidden;
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: fill;
+  }
 }

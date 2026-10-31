@@ -6,10 +6,11 @@ export default function Image({
   image,
   images,
   height,
-  backgroundColor = 'rgb(217, 205, 204)',
+  backgroundColor,
   caption,
   credits,
   showPadding,
+  cssProperties,
 }: ImageProps) {
   let allImages = [...(images ?? [])];
   if (image) {
@@ -21,21 +22,16 @@ export default function Image({
       <div
         className="image-container"
         style={{
-          backgroundColor: backgroundColor,
+          ...(backgroundColor ? { backgroundColor: backgroundColor } : {}),
           height: height ?? '50vh',
           borderRadius: 'var(--border-radius)',
           backgroundRepeat: 'no-repeat',
           padding: showPadding ? '2rem 0' : '0',
+          ...(cssProperties ?? {}),
         }}
       >
         {allImages.map((img, index) => (
-          <img
-            src={img}
-            key={index}
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
+          <img src={img} key={index} alt="" decoding="async" />
         ))}
       </div>
 

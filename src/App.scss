@@ -1,7 +1,7 @@
 * {
   --border-color: rgba(0, 0, 0, 0.12);
   --subtle-text-color: #87867f;
-  --code-text-color: #74736e;
+  --code-background-color: rgb(245, 245, 245);
   --black-color: #010101;
   --text-black-color: rgb(40, 40, 40);
   --gray-color: #595959;
@@ -23,9 +23,9 @@
   --medium-text-size: 1rem;
   --small-text-size: 0.875rem;
 
-  --context-width-size: 900px;
+  --context-width-size: 1100px;
   --context-width-size-small: 475px;
-  --short-display-padding-size: 10rem;
+  --short-display-padding-size: 15rem;
 
   --marcellus-font: 'Marcellus', serif;
 

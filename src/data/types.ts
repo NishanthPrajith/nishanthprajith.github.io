@@ -28,6 +28,10 @@ export type CarouselCardItem = {
   imageStyle?: React.CSSProperties;
   photo?: GalleryItem;
   group?: string;
+  additionalLinks?: {
+    text: string;
+    link: string;
+  }[];
 };
 
 export type ViewerSelection = {
@@ -45,6 +49,7 @@ export enum ProjectContentType {
   text = 'text',
   footer = 'footer',
   image = 'image',
+  video = 'video',
   code = 'code',
   table = 'table',
   barChart = 'barChart',
@@ -65,6 +70,21 @@ export type ImageProps = {
   credits?: string;
   backgroundColor?: string;
   showPadding?: boolean;
+  cssProperties?: React.CSSProperties;
+};
+
+// Video
+export type VideoProps = {
+  video?: string;
+  caption?: string;
+  credits?: string;
+  boxShadow?: string;
+};
+
+// Code
+export type CodeProps = {
+  content: string[];
+  language: string;
 };
 
 // Chart
@@ -132,4 +152,6 @@ export type ProjectData = {
   tableData?: TableData;
   chartData?: ChartProps;
   imageData?: ImageProps;
+  videoData?: VideoProps;
+  codeData?: CodeProps;
 };

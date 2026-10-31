@@ -10,6 +10,7 @@ import CodeContent from '../code-content/code-content';
 import TableContent from '../table-content/table-content';
 import BarChart from '../bar-graph-content/bar-graph-content';
 import LineChart from '../line-graph-content/line-graph-content';
+import VideoContent from '../video-content/video-content';
 
 const RenderContent = ({ item }: { item: ProjectData }) => {
   /* Heading */
@@ -59,9 +60,19 @@ const RenderContent = ({ item }: { item: ProjectData }) => {
     return <Image {...item.imageData} />;
   }
 
+  /* Video */
+  if (item.type === ProjectContentType.video) {
+    return <VideoContent {...item.videoData} />;
+  }
+
   /* Code */
   if (item.type === ProjectContentType.code) {
-    return <CodeContent code={item.htmlContent ?? ''} />;
+    return (
+      <CodeContent
+        content={item.codeData?.content ?? []}
+        language={item.codeData?.language ?? ''}
+      />
+    );
   }
 
   /* Bar Chart */
@@ -127,17 +138,19 @@ export default function ProjectContent({
           heading: item,
           content: [],
         });
+      } else if (acc.length === 0) {
+        acc.push({
+          heading: null,
+          content: [item],
+        });
       } else {
-        // Ignore content before first heading
-        if (acc.length > 0) {
-          acc[acc.length - 1].content.push(item);
-        }
+        acc[acc.length - 1].content.push(item);
       }
 
       return acc;
     },
     [] as {
-      heading: ProjectData;
+      heading: ProjectData | null;
       content: ProjectData[];
     }[]
   );
@@ -253,9 +266,14 @@ export default function ProjectContent({
               <section
                 key={`section-${idx}`}
                 className="project-content"
-                id={section.heading.content?.toLowerCase() ?? ''}
+                id={section.heading?.content?.toLowerCase() ?? ''}
               >
-                <RenderContent item={section.heading} key={`heading-${idx}`} />
+                {section.heading && (
+                  <RenderContent
+                    item={section.heading}
+                    key={`heading-${idx}`}
+                  />
+                )}
                 {section.content.map((item, itemIdx) => (
                   <RenderContent item={item} key={`item-${idx}-${itemIdx}`} />
                 ))}

@@ -1,6 +1,13 @@
-import { CarouselCardItem, GalleryItem } from './types';
+import { CarouselCardItem } from './types';
 import { silverstoneGalleryItems } from './gallery/silverstone';
 import { versaillesGalleryItems } from './gallery/versailles';
+import { scotlandGalleryItems } from './gallery/scotland';
+import { parisGalleryItems } from './gallery/paris';
+import { londonGalleryItems } from './gallery/london';
+import { eiffelTowerGalleryItems } from './gallery/eiffel-tower';
+import { palaisGarnierGalleryItems } from './gallery/palais-garnier';
+import { louvreGalleryItems } from './gallery/louvre';
+import { windsorCastleGalleryItems } from './gallery/windsor-castle';
 
 function seededShuffle<T>(arr: T[], seed: number): T[] {
   const result = [...arr];
@@ -17,6 +24,16 @@ function seededShuffle<T>(arr: T[], seed: number): T[] {
 }
 
 export const EVENT_CARDS: CarouselCardItem[] = seededShuffle<CarouselCardItem>(
-  [...versaillesGalleryItems, ...silverstoneGalleryItems],
+  [
+    ...versaillesGalleryItems,
+    ...silverstoneGalleryItems,
+    ...scotlandGalleryItems,
+    ...parisGalleryItems,
+    ...eiffelTowerGalleryItems,
+    ...londonGalleryItems,
+    ...palaisGarnierGalleryItems,
+    ...louvreGalleryItems,
+    ...windsorCastleGalleryItems,
+  ],
   34
 );

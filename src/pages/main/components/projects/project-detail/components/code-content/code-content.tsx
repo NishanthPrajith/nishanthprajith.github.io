@@ -1,9 +1,17 @@
 import './code-content.scss';
 
-export default function CodeContent({ code }: { code: React.ReactNode }) {
+import { CodeProps } from '../../../../../../../data/types';
+
+export default function CodeContent({ content, language }: CodeProps) {
   return (
-    <div className="code-content project-dynamic-content">
-      <pre>{code}</pre>
+    <div className="code-block project-dynamic-content short-display">
+      <div className="code-language">{language}</div>
+
+      <div className="code-frame ">
+        <pre>
+          <code>{content.join('\n').trim()}</code>
+        </pre>
+      </div>
     </div>
   );
 }

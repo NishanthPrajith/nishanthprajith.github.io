@@ -36,6 +36,9 @@
 
     .button-container {
       margin-top: 1.5rem;
+      display: flex;
+      flex-direction: row;
+      gap: 0.5rem;
     }
   }
 

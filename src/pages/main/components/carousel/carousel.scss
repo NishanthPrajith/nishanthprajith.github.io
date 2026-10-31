@@ -15,6 +15,15 @@
     overflow-y: hidden;
     padding-block: 2rem;
     scrollbar-width: none;
+    user-select: none;
+
+    &-grabbing,
+    &-grabbing .carousel-card,
+    &-grabbing .carousel-card-bg,
+    &-grabbing .carousel-card-bg img,
+    &-grabbing .carousel-card-caption {
+      cursor: grabbing;
+    }
 
     &::-webkit-scrollbar {
       display: none;
