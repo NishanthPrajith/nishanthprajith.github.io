@@ -1,3 +1,66 @@
+// Foundations for the redesign: tokens, type, glow, reveal, reduced motion.
+// Scoped under .page so /curiosity is untouched; no !important needed because
+// `.page :where(*)` outranks the global `*` rule in App.scss.
+// Colour tokens. Sheets are portalled to <body>, outside .page, so they get them too.
+.page,
+.sheet,
+.bottom-sheet-portal {
+  --ink: #111;
+  --grey: #5f6b76; // 5.45:1 on white (was #73808c, 4.04:1)
+  --unread: #aeb6bd; // 2.05:1: intentional, unread text only
+  --accent: #0d1eff;
+}
+
 .page {
+  --media-radius: 15px;
+  --column: 580px;
+  --body-size: calc(23px * 0.9);
+  --reveal-distance: 12px;
+  --reveal-duration: 0.6s;
+  --reveal-stagger: 60ms;
+
+  position: relative;
   background-color: var(--white-color);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+
+  :where(*) {
+    font-family: inherit;
+    font-weight: inherit;
+  }
+}
+
+// Body text in the reading column; media gets the shared radius.
+.column {
+  width: min(var(--column), calc(100% - 3rem));
+  margin: 0 auto;
+  font-size: var(--body-size);
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+}
+
+.media {
+  border-radius: var(--media-radius);
+}
+
+// Shared reveal recipe: add `reveal` to any block; Reveal adds `is-revealed`.
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition:
+    opacity var(--reveal-duration) ease-out,
+    transform var(--reveal-duration) ease-out;
+
+  &.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Reduced motion: no movement, opacity changes stay.
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+  }
 }

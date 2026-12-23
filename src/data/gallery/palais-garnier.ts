@@ -46,17 +46,6 @@ export const palaisGarnierGalleryItems: CarouselCardItem[] = [
     group: 'Parisian Icons, FR',
   },
   {
-    id: 'palais-garnier-5',
-    title: 'Focus: f/5, Focal Length: 15mm, Shutter Speed: 1/140s',
-    image: '/photos/palais-garnier/palais-garnier-5.jpg',
-    photo: {
-      thumbnail: '/photos/palais-garnier/thumbs/palais-garnier-5.jpg',
-      aspectRatio: 1.5,
-      location: 'Palais Garnier, FR',
-    },
-    group: 'Parisian Icons, FR',
-  },
-  {
     id: 'palais-garnier-6',
     title: 'Focus: f/5.6, Focal Length: 15mm, Shutter Speed: 1/150s',
     image: '/photos/palais-garnier/palais-garnier-6.jpg',
@@ -129,17 +118,6 @@ export const palaisGarnierGalleryItems: CarouselCardItem[] = [
     photo: {
       thumbnail: '/photos/palais-garnier/thumbs/palais-garnier-12.jpg',
       aspectRatio: 1.5,
-      location: 'Palais Garnier, FR',
-    },
-    group: 'Parisian Icons, FR',
-  },
-  {
-    id: 'palais-garnier-13',
-    title: 'Focus: f/3.5, Focal Length: 15mm, Shutter Speed: 1/42s',
-    image: '/photos/palais-garnier/palais-garnier-13.jpg',
-    photo: {
-      thumbnail: '/photos/palais-garnier/thumbs/palais-garnier-13.jpg',
-      aspectRatio: 0.6667,
       location: 'Palais Garnier, FR',
     },
     group: 'Parisian Icons, FR',

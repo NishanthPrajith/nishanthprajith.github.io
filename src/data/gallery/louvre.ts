@@ -57,17 +57,6 @@ export const louvreGalleryItems: CarouselCardItem[] = [
     group: 'Parisian Icons, FR',
   },
   {
-    id: 'louvre-6',
-    title: 'Focus: f/5.6, Focal Length: 45mm, Shutter Speed: 1/15s',
-    image: '/photos/louvre/louvre-6.jpg',
-    photo: {
-      thumbnail: '/photos/louvre/thumbs/louvre-6.jpg',
-      aspectRatio: 0.6667,
-      location: 'Louvre, FR',
-    },
-    group: 'Parisian Icons, FR',
-  },
-  {
     id: 'louvre-7',
     title: 'Focus: f/3.5, Focal Length: 15.6mm, Shutter Speed: 1/34s',
     image: '/photos/louvre/louvre-7.jpg',

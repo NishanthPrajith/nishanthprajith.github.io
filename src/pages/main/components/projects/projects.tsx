@@ -1,51 +1,36 @@
-import { useState } from 'react';
+import './projects.scss';
 import { PROJECT_CARDS } from '../../../../data/project-data';
-import { CarouselCardItem } from '../../../../data/types';
-import Carousel from '../carousel/carousel';
-import BottomSheet, {
-  useBottomSheet,
-} from '../../../../components/bottom-sheet/bottom-sheet';
-import ProjectPage from './project-detail/project-detail';
+import { useOpenSheet } from '../../../../components/sheet/sheet';
+import ProjectSheet from './project-sheet';
 
 export default function Projects() {
-  // States
-  const [selection, setSelection] = useState<CarouselCardItem | null>(null);
-
-  // Hooks
-  const sheet = useBottomSheet();
-
-  const handleClick = (project: CarouselCardItem) => {
-    if (project.href && !project.content) {
-      window.open(project.href, '_blank');
-      return;
-    }
-
-    if (!project.content || project.content.length === 0) {
-      return;
-    }
-    setSelection(project);
-    sheet.open();
-  };
-
-  const handleClose = () => {
-    setSelection(null);
-    sheet.close();
-  };
-
+  const open = useOpenSheet();
   return (
     <section className="projects">
-      <Carousel
-        items={PROJECT_CARDS}
-        variant="project"
-        onItemClick={handleClick}
-      />
-      <BottomSheet
-        isOpen={sheet.isOpen}
-        onClose={handleClose}
-        showScrollIndicator
-      >
-        {selection && <ProjectPage project={selection} />}
-      </BottomSheet>
+      <ul className="project-rows">
+        {PROJECT_CARDS.map((p) => (
+          <li key={p.id}>
+            <button
+              type="button"
+              className="project-row"
+              onClick={() => open('project', p.id)}
+            >
+              <span className="project-row-title">{p.title}</span>
+              <span className="project-row-body">
+                <span className="project-row-desc">{p.description}</span>
+                <img
+                  className="project-row-thumb"
+                  src={p.image}
+                  alt=""
+                  loading="lazy"
+                  style={p.imageStyle}
+                />
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <ProjectSheet />
     </section>
   );
 }

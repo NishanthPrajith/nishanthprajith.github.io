@@ -1,4 +1,4 @@
-export const chartColors = ['#0F0E0C', '#8F8C85', '#CBCAC6'];
+export const chartColors = ['#0d1eff', '#7f8cff', '#cfd4ff'];
 
 export const getBarColors = (values: number[]): string[] => {
   const sorted = [...values].sort((a, b) => b - a);

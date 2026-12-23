@@ -9,7 +9,7 @@ function App() {
 
   return (
     <div className="App">
-      <Switch location={location} key={location.key}>
+      <Switch location={location} key={location.pathname}>
         <Route exact path="/">
           <MainPage />
         </Route>

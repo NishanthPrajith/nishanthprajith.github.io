@@ -24,7 +24,8 @@ export default function Image({
         style={{
           ...(backgroundColor ? { backgroundColor: backgroundColor } : {}),
           height: height ?? '50vh',
-          borderRadius: 'var(--border-radius)',
+          borderRadius:
+            backgroundColor === 'transparent' ? 0 : 'var(--border-radius)',
           backgroundRepeat: 'no-repeat',
           padding: showPadding ? '2rem 0' : '0',
           ...(cssProperties ?? {}),

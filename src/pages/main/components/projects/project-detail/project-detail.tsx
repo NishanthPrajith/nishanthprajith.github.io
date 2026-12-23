@@ -2,6 +2,8 @@ import './project-detail.scss';
 
 import Button from '../../../../../components/button/button';
 import ProjectContent from './components/project-content/project-content';
+import ProjectPill from './project-pill';
+import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { CarouselCardItem } from '../../../../../data/types';
 import FooterLogo from '../../footer-logo/footer-logo';
@@ -11,30 +13,10 @@ export default function ProjectPage({
 }: {
   project: CarouselCardItem;
 }) {
+  const [root, setRoot] = useState<HTMLDivElement | null>(null);
   return (
     <>
-      {project.image && (
-        <div
-          className="project-image"
-          style={
-            project.imageStyle?.backgroundColor
-              ? { backgroundColor: project.imageStyle.backgroundColor }
-              : undefined
-          }
-        >
-          <img
-            src={project.image}
-            alt=""
-            decoding="async"
-            style={
-              project.imageStyle?.objectFit
-                ? { objectFit: project.imageStyle.objectFit }
-                : undefined
-            }
-          />
-        </div>
-      )}
-      <div className="project">
+      <div className="project" ref={setRoot}>
         <Helmet>
           <title>Case Study - {project.title}</title>
           <meta name="description" content={project.description} />
@@ -71,13 +53,36 @@ export default function ProjectPage({
           </div>
         </div>
 
-        <div className="divider short-display divider-container" />
+        {project.image && (
+          <div
+            className="project-hero"
+            style={
+              project.imageStyle?.backgroundColor
+                ? { backgroundColor: project.imageStyle.backgroundColor }
+                : undefined
+            }
+          >
+            <img
+              src={project.image}
+              alt=""
+              decoding="async"
+              style={
+                project.imageStyle?.objectFit
+                  ? { objectFit: project.imageStyle.objectFit }
+                  : undefined
+              }
+            />
+          </div>
+        )}
+
 
         <ProjectContent content={project.content ?? []} />
 
         <div className="footer-logo-container">
-          <FooterLogo />
+          <FooterLogo color="var(--ink)" />
         </div>
+
+        <ProjectPill root={root} />
       </div>
     </>
   );

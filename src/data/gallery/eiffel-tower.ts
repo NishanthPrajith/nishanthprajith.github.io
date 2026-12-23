@@ -35,17 +35,6 @@ export const eiffelTowerGalleryItems: CarouselCardItem[] = [
     group: 'Parisian Icons, FR',
   },
   {
-    id: 'eiffel-tower-4',
-    title: 'Focus: f/9, Focal Length: 15.2mm, Shutter Speed: 1/2700s',
-    image: '/photos/eiffel-tower/eiffel-tower-4.jpg',
-    photo: {
-      thumbnail: '/photos/eiffel-tower/thumbs/eiffel-tower-4.jpg',
-      aspectRatio: 0.6667,
-      location: 'Eiffel Tower, FR',
-    },
-    group: 'Parisian Icons, FR',
-  },
-  {
     id: 'eiffel-tower-5',
     title: 'Focus: f/13, Focal Length: 15mm, Shutter Speed: 1/3200s',
     image: '/photos/eiffel-tower/eiffel-tower-5.jpg',
@@ -90,17 +79,6 @@ export const eiffelTowerGalleryItems: CarouselCardItem[] = [
     group: 'Parisian Icons, FR',
   },
   {
-    id: 'eiffel-tower-9',
-    title: 'Focus: f/10, Focal Length: 20.3mm, Shutter Speed: 1/3800s',
-    image: '/photos/eiffel-tower/eiffel-tower-9.jpg',
-    photo: {
-      thumbnail: '/photos/eiffel-tower/thumbs/eiffel-tower-9.jpg',
-      aspectRatio: 0.6667,
-      location: 'Eiffel Tower, FR',
-    },
-    group: 'Parisian Icons, FR',
-  },
-  {
     id: 'eiffel-tower-10',
     title: 'Focus: f/13, Focal Length: 21.5mm, Shutter Speed: 1/3200s',
     image: '/photos/eiffel-tower/eiffel-tower-10.jpg',
@@ -128,17 +106,6 @@ export const eiffelTowerGalleryItems: CarouselCardItem[] = [
     image: '/photos/eiffel-tower/eiffel-tower-12.jpg',
     photo: {
       thumbnail: '/photos/eiffel-tower/thumbs/eiffel-tower-12.jpg',
-      aspectRatio: 0.6667,
-      location: 'Eiffel Tower, FR',
-    },
-    group: 'Parisian Icons, FR',
-  },
-  {
-    id: 'eiffel-tower-13',
-    title: 'Focus: f/11, Focal Length: 34.3mm, Shutter Speed: 1/3800s',
-    image: '/photos/eiffel-tower/eiffel-tower-13.jpg',
-    photo: {
-      thumbnail: '/photos/eiffel-tower/thumbs/eiffel-tower-13.jpg',
       aspectRatio: 0.6667,
       location: 'Eiffel Tower, FR',
     },

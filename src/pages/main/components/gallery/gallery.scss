@@ -1,0 +1,291 @@
+.gallery {
+  width: min(var(--column, 580px), calc(100% - 3rem));
+  margin: 3rem auto 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+// Albums sit in one horizontal rail, full viewport width. Padding lets the first and last card scroll to the centre.
+.gallery {
+  --card: min(78vw, 420px);
+  width: 100vw;
+  margin: 3rem 0 1rem calc(50% - 50vw);
+}
+
+.gallery-rail {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  // First card lines up with the text column on the left; the last one can still scroll to the centre.
+  padding: 1rem calc(50vw - var(--card) / 2) 2rem max(1.5rem, calc(50vw - var(--column, 580px) / 2));
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  li {
+    flex: none;
+    width: var(--card);
+    scroll-snap-align: center;
+  }
+}
+
+.gallery-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--media-radius, 15px);
+    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.1), 0 22px 40px -26px rgba(13, 30, 255, 0.4);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover img {
+    transform: translateY(-4px);
+  }
+  span {
+    display: block;
+    margin-top: 1.1rem;
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+  em {
+    display: block;
+    margin-top: 0.15rem;
+    font-style: normal;
+    color: var(--grey);
+    font-size: 0.85rem;
+  }
+}
+
+.album-title,
+.album-when {
+  width: min(1100px, calc(100% - 3rem));
+  margin: 0 auto;
+  font-weight: inherit;
+  text-align: center;
+}
+.album-title {
+  font-family: var(--marcellus-font);
+  padding-top: 14rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+.album-when {
+  margin-top: 0.3rem;
+  color: var(--grey);
+  font-size: 0.95rem;
+}
+
+.album-rows {
+  width: min(1100px, calc(100% - 3rem));
+  margin: 2rem auto 10vh;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.album-tile {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: var(--media-radius, 15px);
+  overflow: hidden;
+  background: #eef0f3;
+  cursor: zoom-in;
+
+  // Photo number, so a photo can be named ("paris 12") when picking which to keep.
+  &::after {
+    content: attr(data-n);
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    min-width: 1.6rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(17, 17, 17, 0.6);
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.album-fill {
+  flex-grow: 1000000;
+}
+
+// The photo opens over a dark, blurred copy of the album, centred, with its caption under its left edge.
+.gallery-viewer-open .sheet,
+.sheet.is-closing {
+  background: rgba(8, 8, 10, 0.78);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  .sheet-close {
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+    svg,
+    path {
+      color: var(--ink);
+      stroke: var(--ink);
+    }
+  }
+}
+// Closing: only the backdrop and the chrome fade; the photo itself stays solid while it flies back to its tile.
+body .sheet.is-closing {
+  animation: viewer-backdrop-out 0.36s ease-out both;
+  .viewer-caption,
+  .sheet-close {
+    animation: viewer-chrome-out 0.2s ease-out both;
+  }
+}
+@keyframes viewer-backdrop-out {
+  to {
+    background-color: transparent;
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
+}
+@keyframes viewer-chrome-out {
+  to {
+    opacity: 0;
+  }
+}
+.viewer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+
+  p,
+  span,
+  button {
+    font-family: inherit;
+    font-weight: inherit;
+  }
+}
+.viewer-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: calc(100% - 9rem);
+  position: relative;
+}
+// The box is sized from the photo's aspect ratio so the thumbnail and the full file line up exactly.
+.viewer-photo {
+  position: relative;
+  aspect-ratio: var(--ar, 1.5);
+  height: calc(min(calc(100dvh - 14rem), calc((100vw - 9rem) / var(--ar, 1.5))) * 0.8);
+  border-radius: var(--media-radius, 15px);
+  overflow: hidden;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .viewer-full {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    &.is-loaded {
+      opacity: 1;
+    }
+  }
+}
+.viewer-caption {
+  // Out of flow so the photo, not photo + caption, is what gets centred.
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 1.1rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+
+  span {
+    color: #fff;
+  }
+}
+@media (max-width: 800px) {
+  .viewer-stage {
+    max-width: calc(100% - 2rem);
+  }
+  .viewer-photo {
+    height: calc(min(calc(100dvh - 13rem), calc((100vw - 2rem) / var(--ar, 1.5))) * 0.8);
+  }
+  }
+
+@keyframes gallery-hang {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+// The photo settles in with a slight scale; reduced motion drops the scale.
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer img {
+    animation-name: viewer-fade-in;
+  }
+  @keyframes viewer-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+// Focus returns to the card or tile after a sheet closes; no ring on it (same as the project rows).
+.chapters .gallery-card:focus-visible,
+.gallery-card:focus-visible,
+.album-tile:focus-visible {
+  outline: none;
+}
+
+// Less space above the title on phones.
+@media (max-width: 800px) {
+  .album-title {
+    padding-top: 8rem;
+  }
+}

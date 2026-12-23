@@ -2,6 +2,17 @@ import { CarouselCardItem } from '../types';
 
 export const parisGalleryItems: CarouselCardItem[] = [
   {
+    id: 'louvre-6',
+    title: 'Focus: f/5.6, Focal Length: 45mm, Shutter Speed: 1/15s',
+    image: '/photos/louvre/louvre-6.jpg',
+    photo: {
+      thumbnail: '/photos/louvre/thumbs/louvre-6.jpg',
+      aspectRatio: 0.6667,
+      location: 'Louvre, FR',
+    },
+    group: 'Parisian Icons, FR',
+  },
+  {
     id: 'paris-1',
     title: 'Focus: f/16, Focal Length: 25.6mm, Shutter Speed: 1/3500s',
     image: '/photos/paris/paris-1.jpg',
@@ -112,32 +123,12 @@ export const parisGalleryItems: CarouselCardItem[] = [
     group: 'Paris, FR',
   },
   {
-    id: 'paris-12',
-    title: 'Focus: f/11, Focal Length: 45mm, Shutter Speed: 1/3500s',
-    image: '/photos/paris/paris-12.jpg',
-    photo: {
-      thumbnail: '/photos/paris/thumbs/paris-12.jpg',
-      aspectRatio: 1.5,
-    },
-    group: 'Paris, FR',
-  },
-  {
     id: 'paris-13',
     title: 'Focus: f/16, Focal Length: 16.6mm, Shutter Speed: 1/3500s',
     image: '/photos/paris/paris-13.jpg',
     photo: {
       thumbnail: '/photos/paris/thumbs/paris-13.jpg',
       aspectRatio: 0.6667,
-    },
-    group: 'Paris, FR',
-  },
-  {
-    id: 'paris-14',
-    title: 'Focus: f/5.6, Focal Length: 17mm, Shutter Speed: 1/1250s',
-    image: '/photos/paris/paris-14.jpg',
-    photo: {
-      thumbnail: '/photos/paris/thumbs/paris-14.jpg',
-      aspectRatio: 1.5,
     },
     group: 'Paris, FR',
   },
@@ -178,16 +169,6 @@ export const parisGalleryItems: CarouselCardItem[] = [
     photo: {
       thumbnail: '/photos/paris/thumbs/paris-18.jpg',
       aspectRatio: 0.6667,
-    },
-    group: 'Paris, FR',
-  },
-  {
-    id: 'paris-19',
-    title: 'Focus: f/10, Focal Length: 33.3mm, Shutter Speed: 1/3500s',
-    image: '/photos/paris/paris-19.jpg',
-    photo: {
-      thumbnail: '/photos/paris/thumbs/paris-19.jpg',
-      aspectRatio: 1.5,
     },
     group: 'Paris, FR',
   },
@@ -262,16 +243,6 @@ export const parisGalleryItems: CarouselCardItem[] = [
     group: 'Paris, FR',
   },
   {
-    id: 'paris-27',
-    title: 'Focus: f/4.4, Focal Length: 24.2mm, Shutter Speed: 1/70s',
-    image: '/photos/paris/paris-27.jpg',
-    photo: {
-      thumbnail: '/photos/paris/thumbs/paris-27.jpg',
-      aspectRatio: 0.6667,
-    },
-    group: 'Paris, FR',
-  },
-  {
     id: 'paris-28',
     title: 'Focus: f/5, Focal Length: 24.2mm, Shutter Speed: 1/60s',
     image: '/photos/paris/paris-28.jpg',
@@ -297,16 +268,6 @@ export const parisGalleryItems: CarouselCardItem[] = [
     image: '/photos/paris/paris-30.jpg',
     photo: {
       thumbnail: '/photos/paris/thumbs/paris-30.jpg',
-      aspectRatio: 0.6667,
-    },
-    group: 'Paris, FR',
-  },
-  {
-    id: 'paris-31',
-    title: 'Focus: f/4.5, Focal Length: 19.7mm, Shutter Speed: 1/60s',
-    image: '/photos/paris/paris-31.jpg',
-    photo: {
-      thumbnail: '/photos/paris/thumbs/paris-31.jpg',
       aspectRatio: 0.6667,
     },
     group: 'Paris, FR',

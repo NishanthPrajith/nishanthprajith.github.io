@@ -1,0 +1,98 @@
+// The single page told in chapters. Scoped under .chapters; tokens come from .page.
+.chapters {
+  --spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+  --pad: 6.5vh;
+  position: relative;
+  overflow-x: clip;
+  > * { position: relative; z-index: 1; }
+
+  h1, h2, p { margin: 0; }
+
+  .column { margin-inline: auto; width: min(var(--column), calc(100% - 3rem)); }
+  .chapter { padding: var(--pad) 0; }
+  .label { font-size: 0.9rem; color: var(--grey); margin-bottom: 1.6rem; padding-top: 6vh; }
+  .meta { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--grey); padding-bottom: 2.4rem; }
+  .clocks { display: flex; gap: 1.1rem; font-variant-numeric: tabular-nums; }
+
+  // Reading line: grey until it is the block nearest 40vh.
+  .prose { display: flex; flex-direction: column; gap: 2rem; }
+  [data-read] { color: var(--unread); transition: color 0.5s ease; }
+  [data-read].is-read { color: var(--ink); }
+  .prose p { font-size: var(--body-size); line-height: 1.6; letter-spacing: -0.02em; }
+  .reading-dot {
+    position: fixed; z-index: 3; top: 40vh; width: 8px; height: 8px; margin-top: -4px;
+    left: calc(max(1.5rem, 50vw - 290px) - 26px);
+    border-radius: 50%; background: var(--accent); pointer-events: none; transition: opacity 0.4s;
+    // Raindrop: --drop (0..1) stretches it along the scroll, tail trailing behind --dir.
+    transform-origin: 50% calc(50% + var(--dir, 1) * 50%);
+    transform: scale(calc(1 - 0.2 * var(--drop, 0)), calc(1 + 1.6 * var(--drop, 0)));
+    &.is-hidden { visibility: hidden; }
+  }
+
+  // Opening
+  .hero {
+    position: relative; min-height: 100svh; padding: 0 1.5rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    h1 { font-family: var(--marcellus-font); font-weight: 400; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; letter-spacing: -0.035em; max-width: 10em; text-wrap: balance; color: var(--ink); }
+  }
+  .hero-word { display: inline-block; margin-right: 0.26em; opacity: 0; animation: word-in 0.9s var(--spring) both; }
+  .hero-role { margin-top: 1.6rem; font-size: 1.15rem; color: var(--grey); animation: word-in 1s 1.4s var(--spring) both; }
+
+  // Stickers pop once and rest; they bob on hover only.
+  .sticker {
+    position: absolute; z-index: 0; transform: rotate(var(--rot));
+    transition: transform 0.5s var(--spring);
+    animation: sticker-pop 0.8s var(--spring) backwards;
+    // Cream die-cut border like a real sticker, then a soft lift.
+    filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(3px 3px 0 #fff) drop-shadow(-3px -3px 0 #fff) drop-shadow(0 12px 16px rgba(0, 0, 0, 0.22));
+    svg, img { display: block; width: 100%; height: auto; }
+    &:hover { transform: rotate(calc(var(--rot) * -1.4)) scale(1.12); }
+    &:hover svg { animation: sticker-bob 2s ease-in-out infinite; }
+  }
+
+  // How I got here: four stops in body type.
+  .stops { list-style: none; margin: 2.6rem 0 0; padding: 0; }
+  .stop { padding-bottom: 2.4rem; &:last-child { padding-bottom: 0; } }
+  .stop > div { display: flex; flex-direction: column; }
+  .stop b { font-size: var(--body-size); line-height: 1.6; letter-spacing: -0.02em; font-weight: inherit; }
+  .stop-label, .stop-row { font-size: 1rem; }
+  .stop-row { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 0.5rem; }
+  .stop > div.is-read .stop-label, .stop > div.is-read .stop-row { color: var(--grey); }
+
+  // What I care about: inline words that reveal an artefact.
+  .care-word { position: relative; display: inline-block; }
+  .care-word button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: default; border-bottom: 1px dotted currentColor; }
+  .artefact {
+    position: absolute; left: 0; bottom: calc(100% + 12px); z-index: 4; width: 200px; height: 130px;
+    border-radius: var(--media-radius); overflow: hidden; background: #eee center / cover no-repeat;
+    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.35); pointer-events: none;
+    opacity: 0; transform: translateY(6px) scale(0.97); transition: opacity 0.3s, transform 0.45s var(--spring);
+  }
+  .care-word:hover .artefact, .care-word button:focus + .artefact { opacity: 1; transform: none; }
+  .artefact-type { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; color: var(--ink); b { font-size: 3.4rem; letter-spacing: -0.04em; line-height: 1; } span { font-size: 0.8rem; color: var(--grey); margin-top: 0.4rem; } }
+
+  .ending { padding-bottom: 36vh; }
+  .mail { color: var(--accent); text-decoration: none; border-bottom: 1px dotted currentColor; }
+  .logo { margin-top: 9rem; display: flex; justify-content: center; .footer-logo { --size: 3.4rem; } }
+
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+}
+
+@keyframes word-in { from { opacity: 0; transform: translateY(18px) scale(0.97); filter: blur(12px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes sticker-pop { from { opacity: 0; transform: scale(0.55) rotate(calc(var(--rot) - 25deg)); } }
+@keyframes sticker-bob { 50% { translate: 0 -7px; } }
+
+@media (max-width: 700px) {
+  // Arsenal and Fujifilm drop below the role line (inline top wins, hence !important).
+  .chapters .sticker:nth-of-type(n + 3):not(:nth-of-type(5)) { top: 68% !important; }
+  .chapters .prose p, .chapters .stop b { font-size: 1.25rem; }
+  .chapters .reading-dot { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  // Doubled class beats the hover and animation rules above without !important.
+  .chapters.chapters *, .chapters.chapters *:hover {
+    animation-duration: 0.01ms; animation-fill-mode: none; animation-iteration-count: 1; transition-duration: 0.01ms;
+  }
+  .chapters .hero-word, .chapters .hero-role { opacity: 1; }
+}

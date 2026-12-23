@@ -15,3 +15,17 @@
     object-fit: fill;
   }
 }
+
+// Phones: drop the fixed height (inline style, hence !important) and stack side-by-side images.
+@media (max-width: 700px) {
+  .image-container {
+    height: auto !important;
+    margin: 1rem 1.5rem 0 !important; // side gap lines up with the text; // the 5rem desktop gap is too much on a phone
+    flex-direction: column;
+    row-gap: 1rem;
+
+    img {
+      max-height: none;
+    }
+  }
+}

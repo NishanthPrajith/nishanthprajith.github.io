@@ -13,16 +13,6 @@ export const versaillesGalleryItems: CarouselCardItem[] = [
     group: 'Versailles, FR',
   },
   {
-    id: 'versailles-2',
-    title: 'Focus: f/14, Focal Length: 28mm, Shutter Speed: 1/3200s',
-    image: '/photos/versailles/versailles-2.jpg',
-    photo: {
-      thumbnail: '/photos/versailles/thumbs/versailles-2.jpg',
-      aspectRatio: 1.5,
-    },
-    group: 'Versailles, FR',
-  },
-  {
     id: 'versailles-3',
     title: 'Focus: f/9, Focal Length: 15mm, Shutter Speed: 1/3200s',
     image: '/photos/versailles/versailles-3.jpg',
@@ -39,17 +29,6 @@ export const versaillesGalleryItems: CarouselCardItem[] = [
     photo: {
       thumbnail: '/photos/versailles/thumbs/versailles-4.jpg',
       aspectRatio: 1.5,
-    },
-    group: 'Versailles, FR',
-  },
-  {
-    id: 'versailles-5',
-    title: 'Focus: f/13, Focal Length: 21.5mm, Shutter Speed: 1/3500s',
-    image: '/photos/versailles/versailles-5.jpg',
-    photo: {
-      thumbnail: '/photos/versailles/thumbs/versailles-5.jpg',
-      aspectRatio: 1.5,
-      highlight: true,
     },
     group: 'Versailles, FR',
   },
@@ -85,16 +64,6 @@ export const versaillesGalleryItems: CarouselCardItem[] = [
     group: 'Versailles, FR',
   },
   {
-    id: 'versailles-9',
-    title: 'Focus: f/10, Focal Length: 45mm, Shutter Speed: 1/3200s',
-    image: '/photos/versailles/versailles-9.jpg',
-    photo: {
-      thumbnail: '/photos/versailles/thumbs/versailles-9.jpg',
-      aspectRatio: 1.5,
-    },
-    group: 'Versailles, FR',
-  },
-  {
     id: 'versailles-10',
     title: 'Focus: f/13, Focal Length: 24.9mm, Shutter Speed: 1/3500s',
     image: '/photos/versailles/versailles-10.jpg',
@@ -121,16 +90,6 @@ export const versaillesGalleryItems: CarouselCardItem[] = [
     photo: {
       thumbnail: '/photos/versailles/thumbs/versailles-12.jpg',
       aspectRatio: 0.6667,
-    },
-    group: 'Versailles, FR',
-  },
-  {
-    id: 'versailles-13',
-    title: 'Focus: f/10, Focal Length: 15mm, Shutter Speed: 1/3800s',
-    image: '/photos/versailles/versailles-13.jpg',
-    photo: {
-      thumbnail: '/photos/versailles/thumbs/versailles-13.jpg',
-      aspectRatio: 1.5,
     },
     group: 'Versailles, FR',
   },
@@ -193,16 +152,6 @@ export const versaillesGalleryItems: CarouselCardItem[] = [
       thumbnail: '/photos/versailles/thumbs/versailles-19.jpg',
       aspectRatio: 1.5,
       highlight: true,
-    },
-    group: 'Versailles, FR',
-  },
-  {
-    id: 'versailles-20',
-    title: 'Focus: f/10, Focal Length: 37.4mm, Shutter Speed: 1/2900s',
-    image: '/photos/versailles/versailles-20.jpg',
-    photo: {
-      thumbnail: '/photos/versailles/thumbs/versailles-20.jpg',
-      aspectRatio: 1.5,
     },
     group: 'Versailles, FR',
   },

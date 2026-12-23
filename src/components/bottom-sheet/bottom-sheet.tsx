@@ -2,6 +2,7 @@ import './bottom-sheet.scss';
 
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
+import Lenis from 'lenis';
 import {
   ReactNode,
   useCallback,
@@ -57,6 +58,21 @@ export default function BottomSheet({
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const scaleTargetRef = useRef<HTMLElement | null>(null);
   const [scrollNode, setScrollNode] = useState<HTMLDivElement | null>(null);
+
+  // Smooth scrolling inside the sheet (the page's own Lenis ignores it via data-lenis-prevent).
+  useEffect(() => {
+    if (!scrollNode || navigator.userAgent.includes('jsdom')) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lenis = new Lenis({ wrapper: scrollNode, content: scrollNode, duration: 1.05 });
+    let frame = requestAnimationFrame(function raf(time) {
+      lenis.raf(time);
+      frame = requestAnimationFrame(raf);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      lenis.destroy();
+    };
+  }, [scrollNode]);
 
   // Function to run the close animation
   const runCloseAnimation = useCallback(() => {
@@ -185,7 +201,13 @@ export default function BottomSheet({
     .join(' ');
 
   return createPortal(
-    <div className="bottom-sheet-portal" role="dialog" aria-modal="true">
+    <div
+      className="bottom-sheet-portal"
+      role="dialog"
+      aria-modal="true"
+      aria-label={ariaLabel}
+      data-lenis-prevent
+    >
       {/* Empty Space Close Button */}
       <button
         ref={backdropRef}

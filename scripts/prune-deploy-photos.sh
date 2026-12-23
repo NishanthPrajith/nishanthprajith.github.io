@@ -26,7 +26,12 @@ for entry in "$BUILD_PHOTOS_DIR"/*; do
   done
 
   if [[ "$should_keep" == false ]]; then
-    rm -rf "$entry"
+    if [[ -d "$entry/thumbs" ]]; then
+      # Other albums keep only their thumbnails (covers, grids); full-size files are dropped.
+      find "$entry" -mindepth 1 -maxdepth 1 ! -name thumbs -exec rm -rf {} +
+    else
+      rm -rf "$entry"
+    fi
   fi
 done
 

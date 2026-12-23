@@ -1,4 +1,3 @@
-import { dedent } from '../../../utils/dedent';
 import { ProjectContentType, ProjectData } from '../../types';
 
 export const curveFittingContent: ProjectData[] = [

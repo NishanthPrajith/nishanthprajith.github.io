@@ -28,18 +28,11 @@ export type CarouselCardItem = {
   imageStyle?: React.CSSProperties;
   photo?: GalleryItem;
   group?: string;
+  alt?: string;
   additionalLinks?: {
     text: string;
     link: string;
   }[];
-};
-
-export type ViewerSelection = {
-  item: CarouselCardItem;
-  sourceRect: DOMRect;
-  sourceElement: HTMLElement;
-  aspectRatio: number;
-  grabPoint: { x: number; y: number };
 };
 
 // Project Content Type

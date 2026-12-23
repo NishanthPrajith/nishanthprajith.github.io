@@ -13,6 +13,7 @@
 
   .project-data {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); // an auto track grows to the widest content and overflows on phones
     gap: 4rem;
     max-width: var(--context-width-size);
     margin: 0 auto;
@@ -98,10 +99,18 @@
 
   .chart-container {
     padding: 1rem 0;
+    min-width: 0; // lets Chart.js shrink inside the flex column
 
     .chart-canvas {
+      position: relative; // Chart.js sizes itself to this box
+      width: 100%;
       height: 27.5rem;
       border-radius: var(--border-radius);
+
+    }
+    @media (max-width: 700px) {
+      padding: 1rem 1.5rem; // line up with the text
+      .chart-canvas { height: 20rem; }
     }
   }
 
@@ -196,7 +205,7 @@
   }
 
   .project-content-subheading {
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     font-weight: 500;
   }
 
@@ -227,4 +236,55 @@
 
 .footer-logo-container {
   margin-top: 8rem;
+}
+
+// Code blocks break out of the text column and use a larger size.
+.project-content-container .code-block.short-display {
+  width: min(960px, calc(100% - 3rem));
+  margin-left: auto;
+  margin-right: auto;
+
+  .code-frame pre {
+    font-size: 0.8rem;
+    padding: 1.5rem 0;
+  }
+  .code-language {
+    font-size: 0.7rem;
+  }
+}
+
+// Text sizes match the main page; weights are left as they were.
+.project-content-container {
+  .project-content-text,
+  .project-content-text p,
+  .project-content-text li,
+  .project-content-title,
+  .project-content-subheading {
+    font-size: calc(23px * 0.7695);
+    line-height: 1.6;
+  }
+}
+
+// Spacing: more air between paragraphs, headings sit closer to what they introduce.
+.project-content-container {
+  .project-content-sections {
+    gap: 3rem;
+  }
+  .project-content {
+    row-gap: 1.25rem;
+  }
+  .project-content-heading {
+    gap: 0.75rem;
+  }
+}
+
+// Inline code in prose must wrap instead of pushing the sheet sideways on phones.
+.project-content-text code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// The global 15rem side margin leaves a ~0px column on phones; shrink it with the sheet (still 15rem at 1100px).
+.project-content-container .short-display {
+  margin-inline: clamp(1.5rem, calc((100% - 620px) / 2), 15rem);
 }

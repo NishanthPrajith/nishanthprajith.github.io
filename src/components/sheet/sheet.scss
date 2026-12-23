@@ -1,0 +1,58 @@
+// Shared full-screen sheet: 0.35s fade plus small rise in, plain fade out.
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  background: var(--white-color, #fff);
+  color: var(--ink);
+  animation: sheet-in 0.35s ease-out both;
+
+  &.is-closing {
+    animation: sheet-out 0.25s ease-out both;
+    pointer-events: none;
+  }
+}
+
+.sheet-close {
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation-name: sheet-fade-in;
+  }
+  @keyframes sheet-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

@@ -22,41 +22,11 @@ export const scotlandGalleryItems: CarouselCardItem[] = [
     group: 'Scotland, UK',
   },
   {
-    id: 'scotland-3',
-    title: 'Focus: f/4.2, Focal Length: 22.1mm, Shutter Speed: 1/100s',
-    image: '/photos/scotland/scotland-3.jpg',
-    photo: {
-      thumbnail: '/photos/scotland/thumbs/scotland-3.jpg',
-      aspectRatio: 0.6667,
-    },
-    group: 'Scotland, UK',
-  },
-  {
-    id: 'scotland-4',
-    title: 'Focus: f/5.6, Focal Length: 22.8mm, Shutter Speed: 1/170s',
-    image: '/photos/scotland/scotland-4.jpg',
-    photo: {
-      thumbnail: '/photos/scotland/thumbs/scotland-4.jpg',
-      aspectRatio: 0.6667,
-    },
-    group: 'Scotland, UK',
-  },
-  {
     id: 'scotland-5',
     title: 'Focus: f/5, Focal Length: 19.2mm, Shutter Speed: 1/180s',
     image: '/photos/scotland/scotland-5.jpg',
     photo: {
       thumbnail: '/photos/scotland/thumbs/scotland-5.jpg',
-      aspectRatio: 0.6667,
-    },
-    group: 'Scotland, UK',
-  },
-  {
-    id: 'scotland-6',
-    title: 'Focus: f/5.6, Focal Length: 36.3mm, Shutter Speed: 1/280s',
-    image: '/photos/scotland/scotland-6.jpg',
-    photo: {
-      thumbnail: '/photos/scotland/thumbs/scotland-6.jpg',
       aspectRatio: 0.6667,
     },
     group: 'Scotland, UK',
@@ -322,22 +292,12 @@ export const scotlandGalleryItems: CarouselCardItem[] = [
     group: 'Scotland, UK',
   },
   {
-    id: 'scotland-33',
-    title: 'Focus: f/5.6, Focal Length: 36.3mm, Shutter Speed: 1/420s',
-    image: '/photos/scotland/scotland-33.jpg',
-    photo: {
-      thumbnail: '/photos/scotland/thumbs/scotland-33.jpg',
-      aspectRatio: 0.6667,
-    },
-    group: 'Scotland, UK',
-  },
-  {
     id: 'scotland-34',
     title: 'Focus: f/5.6, Focal Length: 40.8mm, Shutter Speed: 1/250s',
     image: '/photos/scotland/scotland-34.png',
     photo: {
       thumbnail: '/photos/scotland/thumbs/scotland-34.png',
-      aspectRatio: 1.5,
+      aspectRatio: 0.8976,
     },
     group: 'Scotland, UK',
   },
@@ -397,16 +357,6 @@ export const scotlandGalleryItems: CarouselCardItem[] = [
     image: '/photos/scotland/scotland-40.jpg',
     photo: {
       thumbnail: '/photos/scotland/thumbs/scotland-40.jpg',
-      aspectRatio: 0.6667,
-    },
-    group: 'Scotland, UK',
-  },
-  {
-    id: 'scotland-41',
-    title: 'Focus: f/4.4, Focal Length: 26.4mm, Shutter Speed: 1/100s',
-    image: '/photos/scotland/scotland-41.jpg',
-    photo: {
-      thumbnail: '/photos/scotland/thumbs/scotland-41.jpg',
       aspectRatio: 0.6667,
     },
     group: 'Scotland, UK',

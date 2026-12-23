@@ -2,106 +2,6 @@ import { CarouselCardItem } from '../types';
 
 export const londonGalleryItems: CarouselCardItem[] = [
   {
-    id: 'london-1',
-    title: 'Focus: f/4, Focal Length: 15mm, Shutter Speed: 1/160s',
-    image: '/photos/london/london-1.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-1.jpg',
-      aspectRatio: 1.5,
-    },
-    group: 'London, UK',
-  },
-  {
-    id: 'london-2',
-    title: 'Focus: f/5.6, Focal Length: 15mm, Shutter Speed: 1/220s',
-    image: '/photos/london/london-2.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-2.jpg',
-      aspectRatio: 0.6667,
-    },
-    group: 'London, UK',
-  },
-  {
-    id: 'london-3',
-    title: 'Focus: f/5.6, Focal Length: 34.3mm, Shutter Speed: 1/900s',
-    image: '/photos/london/london-3.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-3.jpg',
-      aspectRatio: 1.5,
-    },
-    group: 'London, UK',
-  },
-  {
-    id: 'london-4',
-    title: 'Focus: f/5.6, Focal Length: 15mm, Shutter Speed: 1/170s',
-    image: '/photos/london/london-4.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-4.jpg',
-      aspectRatio: 0.6667,
-    },
-    group: 'London, UK',
-  },
-  {
-    id: 'london-5',
-    title: 'Focus: f/5, Focal Length: 22.1mm, Shutter Speed: 1/110s',
-    image: '/photos/london/london-5.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-5.jpg',
-      aspectRatio: 1.5,
-    },
-    group: 'London, UK',
-  },
-  {
-    id: 'london-6',
-    title: 'Focus: f/5.6, Focal Length: 29.6mm, Shutter Speed: 1/750s',
-    image: '/photos/london/london-6.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-6.jpg',
-      aspectRatio: 1.5,
-    },
-    group: 'London, UK',
-  },
-  {
-    id: 'london-7',
-    title: 'Focus: f/4.7, Focal Length: 31.4mm, Shutter Speed: 1/200s',
-    image: '/photos/london/london-7.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-7.jpg',
-      aspectRatio: 1.5,
-    },
-    group: 'London, UK',
-  },
-  {
-    id: 'london-8',
-    title: 'Focus: f/3.5, Focal Length: 15mm, Shutter Speed: 1/100s',
-    image: '/photos/london/london-8.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-8.jpg',
-      aspectRatio: 0.6667,
-    },
-    group: 'London, UK',
-  },
-  {
-    id: 'london-9',
-    title: 'Focus: f/5.6, Focal Length: 45mm, Shutter Speed: 1/85s',
-    image: '/photos/london/london-9.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-9.jpg',
-      aspectRatio: 1.5,
-    },
-    group: 'London, UK',
-  },
-  {
-    id: 'london-10',
-    title: 'Focus: f/4.5, Focal Length: 29.6mm, Shutter Speed: 1/100s',
-    image: '/photos/london/london-10.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-10.jpg',
-      aspectRatio: 1.5,
-    },
-    group: 'London, UK',
-  },
-  {
     id: 'london-11',
     title: 'Focus: f/5, Focal Length: 29.6mm, Shutter Speed: 1/150s',
     image: '/photos/london/london-11.jpg',
@@ -448,6 +348,96 @@ export const londonGalleryItems: CarouselCardItem[] = [
     photo: {
       thumbnail: '/photos/london/thumbs/london-45.jpg',
       aspectRatio: 0.6667,
+    },
+    group: 'London, UK',
+  },
+  {
+    id: 'london-1',
+    title: 'Focus: f/4, Focal Length: 15mm, Shutter Speed: 1/160s',
+    image: '/photos/london/london-1.jpg',
+    photo: {
+      thumbnail: '/photos/london/thumbs/london-1.jpg',
+      aspectRatio: 1.5,
+    },
+    group: 'London, UK',
+  },
+  {
+    id: 'london-2',
+    title: 'Focus: f/5.6, Focal Length: 15mm, Shutter Speed: 1/220s',
+    image: '/photos/london/london-2.jpg',
+    photo: {
+      thumbnail: '/photos/london/thumbs/london-2.jpg',
+      aspectRatio: 0.6667,
+    },
+    group: 'London, UK',
+  },
+  {
+    id: 'london-3',
+    title: 'Focus: f/5.6, Focal Length: 34.3mm, Shutter Speed: 1/900s',
+    image: '/photos/london/london-3.jpg',
+    photo: {
+      thumbnail: '/photos/london/thumbs/london-3.jpg',
+      aspectRatio: 1.5,
+    },
+    group: 'London, UK',
+  },
+  {
+    id: 'london-4',
+    title: 'Focus: f/5.6, Focal Length: 15mm, Shutter Speed: 1/170s',
+    image: '/photos/london/london-4.jpg',
+    photo: {
+      thumbnail: '/photos/london/thumbs/london-4.jpg',
+      aspectRatio: 0.6667,
+    },
+    group: 'London, UK',
+  },
+  {
+    id: 'london-6',
+    title: 'Focus: f/5.6, Focal Length: 29.6mm, Shutter Speed: 1/750s',
+    image: '/photos/london/london-6.jpg',
+    photo: {
+      thumbnail: '/photos/london/thumbs/london-6.jpg',
+      aspectRatio: 1.5,
+    },
+    group: 'London, UK',
+  },
+  {
+    id: 'london-7',
+    title: 'Focus: f/4.7, Focal Length: 31.4mm, Shutter Speed: 1/200s',
+    image: '/photos/london/london-7.jpg',
+    photo: {
+      thumbnail: '/photos/london/thumbs/london-7.jpg',
+      aspectRatio: 1.5,
+    },
+    group: 'London, UK',
+  },
+  {
+    id: 'london-8',
+    title: 'Focus: f/3.5, Focal Length: 15mm, Shutter Speed: 1/100s',
+    image: '/photos/london/london-8.jpg',
+    photo: {
+      thumbnail: '/photos/london/thumbs/london-8.jpg',
+      aspectRatio: 0.6667,
+    },
+    group: 'London, UK',
+  },
+  {
+    id: 'london-9',
+    title: 'Focus: f/5.6, Focal Length: 45mm, Shutter Speed: 1/85s',
+    image: '/photos/london/london-9.jpg',
+    photo: {
+      thumbnail: '/photos/london/thumbs/london-9.jpg',
+      aspectRatio: 1.5,
+    },
+    group: 'London, UK',
+  },
+  {
+    id: 'london-10',
+    title: 'Focus: f/4.5, Focal Length: 29.6mm, Shutter Speed: 1/100s',
+    image: '/photos/london/london-10.jpg',
+    photo: {
+      thumbnail: '/photos/london/thumbs/london-10.jpg',
+      aspectRatio: 1.5,
     },
     group: 'London, UK',
   },
