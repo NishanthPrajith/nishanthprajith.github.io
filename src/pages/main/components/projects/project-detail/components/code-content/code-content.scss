@@ -1,0 +1,39 @@
+.code-block {
+  background: var(--light-gray-color);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+}
+
+.code-language {
+  margin-bottom: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.code-frame {
+  overflow-x: auto;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.code-frame pre {
+  margin: 0;
+  padding: 1.25rem 0rem;
+
+  font-family:
+    'SFMono-Regular', 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
+
+  font-size: 0.85rem;
+  line-height: 1.7;
+
+  white-space: pre;
+}
+
+.code-frame code {
+  font: inherit;
+  background: transparent !important;
+}

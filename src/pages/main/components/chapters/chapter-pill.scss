@@ -1,0 +1,37 @@
+// Frosted pill fixed at the bottom; shared by the main page and the project sheets.
+.chapter-pill {
+  position: fixed; z-index: 5; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; flex-direction: column; min-width: 190px;
+  border-radius: 1.4rem; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(20px) saturate(1.8); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07);
+  transition: min-width 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, background 0.45s ease;
+  &.is-open { min-width: 250px; background: rgba(255, 255, 255, 0.86); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 18px 40px -16px rgba(0, 0, 0, 0.3); }
+  // The list grows out of the pill: height via grid rows, items fade up one after another.
+  .chapter-pill-panel {
+    display: grid; grid-template-rows: 0fr; visibility: hidden;
+    transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.45s;
+  }
+  &.is-open .chapter-pill-panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+  ul { list-style: none; margin: 0; padding: 0 0.5rem; min-height: 0; overflow: hidden; }
+  &.is-open ul { padding-top: 0.5rem; }
+  li { opacity: 0; transform: translateY(8px); transition: opacity 0.2s ease-out, transform 0.2s ease-out; }
+  &.is-open li { opacity: 1; transform: none; transition: opacity 0.4s ease-out calc(0.08s + var(--i, 0) * 0.04s), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(0.08s + var(--i, 0) * 0.04s); }
+  @media (prefers-reduced-motion: reduce) { &, .chapter-pill-panel, li, &.is-open li { transition: none; } }
+  li button { width: 100%; text-align: left; padding: 0.5rem 0.8rem; border: 0; background: none; border-radius: 0.8rem; font-size: 0.9rem; color: var(--grey); cursor: pointer; &:hover { background: rgba(0, 0, 0, 0.05); } &[aria-current='true'] { color: var(--ink); } }
+}
+.chapter-pill-toggle { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 1.1rem; border: 0; background: none; font-size: 0.9rem; color: var(--ink); cursor: pointer; }
+.chapter-pill-toggle { transition: opacity 0.2s; &:active { transform: scale(0.98); } }
+.chapter-pill-ring { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#000var(--p, 0deg), rgba(0, 0, 0, 0.12) 0); mask: radial-gradient(circle, transparent 4px, #000 4.5px); -webkit-mask: radial-gradient(circle, transparent 4px, #000 4.5px); }
+.chapter-pill button { font-family: inherit; font-weight: inherit; }
+nav.chapter-pill button:focus-visible { outline: none; }
+
+// Text softly blurs and fades out as it nears the bottom edge, behind the pill.
+.edge-fade {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 200px; z-index: 4; pointer-events: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0));
+  mask-image: linear-gradient(to top, #000 10%, transparent);
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent);
+}
+
+// Project sheets get a plain white fade (no blur) instead; the blur strip is main page only.
+.bottom-sheet .edge-fade { display: none; }

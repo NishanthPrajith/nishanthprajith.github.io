@@ -1,0 +1,110 @@
+.project {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10rem;
+
+  .divider-container {
+    max-width: calc(
+      var(--context-width-size) - (var(--short-display-padding-size) * 2)
+    );
+  }
+
+  &-header {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.5rem;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 3rem;
+    margin-top: 14rem;
+    width: min(760px, calc(100% - 3rem));
+
+    &-title-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      row-gap: 1rem;
+      padding: 0;
+      margin: 0;
+    }
+
+    .case-study-text {
+      color: var(--subtle-text-color);
+      font-size: var(--small-text-size);
+      color: var(--gray-color);
+      font-size: 0.875rem;
+    }
+
+    .button-container {
+      margin-top: 1.5rem;
+      padding: 0;
+      justify-content: center;
+      white-space: nowrap;
+      display: flex;
+      flex-direction: row;
+      gap: 0.5rem;
+    }
+  }
+
+  &-title {
+    line-height: 1.05;
+    margin: 0 0 0.5rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    font-family: var(--marcellus-font);
+  }
+
+  &-description {
+    color: var(--subtle-text-color);
+    font-size: var(--medium-text-size);
+    line-height: 1.45;
+    padding: 0;
+    margin: 0;
+    max-width: 38rem;
+  }
+
+  &-hero {
+    width: min(960px, calc(100% - 3rem));
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.1), 0 22px 40px -26px rgba(13, 30, 255, 0.4);
+    margin-bottom: 4rem;
+    background-color: var(--black-color);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+// Text fades out to white along the bottom edge of the sheet, like the main page (the pill sits above it).
+.bottom-sheet-scroll.sheet-tokens {
+  position: relative;
+  z-index: 1;
+
+  &::after {
+    content: '';
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    height: 180px;
+    margin-top: -180px;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.96) 0, rgba(255, 255, 255, 0) 100%);
+  }
+}
+
+// Less space above the header on phones.
+@media (max-width: 800px) {
+  .project-header {
+    margin-top: 8rem;
+  }
+}

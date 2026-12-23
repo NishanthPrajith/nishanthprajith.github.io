@@ -1,0 +1,90 @@
+.curiosity {
+  position: relative;
+  width: min(100%, 440px);
+  justify-self: end;
+  padding-top: 30px;
+
+  &-note {
+    display: block;
+    font:
+      22px 'Caveat',
+      cursive;
+    text-align: center;
+    color: #777064;
+    transform: rotate(-7deg);
+  }
+
+  &-object {
+    display: block;
+    position: relative;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+    ellipse {
+      stroke: #c54b2a;
+      stroke-width: 0.8;
+      transition: all 850ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    &:hover .curiosity-lines {
+      transform: rotate(12deg) scale(1.025);
+    }
+    &:hover .curiosity-hint,
+    &:focus-visible .curiosity-hint {
+      background: #242820;
+      color: #faf8f2;
+    }
+  }
+
+  &-lines {
+    transform-origin: center;
+    transition: transform 1s ease;
+  }
+  &-hint {
+    display: inline-flex;
+    gap: 20px;
+    align-items: center;
+    border: 1px solid #c7c3b8;
+    border-radius: 30px;
+    padding: 9px 15px;
+    background: #f7f5ee;
+    font-size: 11px;
+    transition:
+      background 200ms,
+      color 200ms;
+    span {
+      color: inherit;
+    }
+  }
+  &-caption {
+    display: flex;
+    justify-content: space-between;
+    margin: 28px 28px 0;
+    padding-top: 12px;
+    border-top: 1px solid #d9d5ca;
+    span {
+      font:
+        10px ui-monospace,
+        monospace;
+      color: #706e63;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curiosity .curiosity-lines,
+  .curiosity ellipse {
+    transition: none;
+  }
+  .curiosity-object:hover .curiosity-lines {
+    transform: none;
+  }
+}

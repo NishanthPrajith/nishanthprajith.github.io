@@ -1,0 +1,30 @@
+.button {
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--large-border-radius);
+  padding: 0.75rem 1.5rem;
+  font-size: var(--small-text-size);
+  color: var(--white-color);
+  background-color: var(--black-color);
+  transition: all 0.3s ease;
+
+  &.secondary {
+    background-color: var(--white-color);
+    color: var(--gray-color);
+    border: 1px solid var(--border-color);
+
+    i {
+      color: var(--gray-color);
+    }
+  }
+
+  &:hover {
+    background-color: var(--gray-color);
+
+    &.secondary {
+      background-color: lab(96.52% -0.0000298023 0.0000119209);
+      border: 1px solid var(--border-color);
+    }
+  }
+}

@@ -1,0 +1,95 @@
+@keyframes error-eye-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  94%,
+  96% {
+    transform: scaleY(0.06);
+  }
+}
+
+.error-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background-color: #0d1eff;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  justify-content: space-between;
+  row-gap: 2rem;
+
+  &-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 3rem;
+  }
+
+  &-eyes {
+    width: clamp(200px, 20vw, 280px);
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    &-pupil {
+      transform: translate(calc(var(--px, 0) * 9px), calc(var(--py, 0) * 7px));
+      transition: transform 0.25s ease-out;
+    }
+
+    &-eye {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: error-eye-blink 2.5s ease-in-out infinite;
+    }
+
+    &-eye-right {
+      animation-delay: 0.05s;
+    }
+  }
+
+  &-message {
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    text-align: center;
+    max-width: 30em;
+    color: var(--white-color);
+
+    // App.scss styles every span; undo its colour here.
+    span {
+      display: block;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px dotted currentColor;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-eyes-eye {
+    animation: none;
+  }
+
+  .error-eyes-pupil {
+    transition: none;
+  }
+}
