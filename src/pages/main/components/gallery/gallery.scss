@@ -113,8 +113,8 @@
   background: #eef0f3;
   cursor: zoom-in;
 
-  // Photo number, so a photo can be named ("paris 12") when picking which to keep.
-  &::after {
+  // Photo number (local only, see IS_LOCAL), so a photo can be named ("paris 12") when picking which to keep.
+  &[data-n]::after {
     content: attr(data-n);
     position: absolute;
     left: 0.5rem;

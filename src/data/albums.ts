@@ -6,6 +6,8 @@ import { louvreGalleryItems } from './gallery/louvre';
 import { versaillesGalleryItems } from './gallery/versailles';
 import { londonGalleryItems } from './gallery/london';
 import { windsorCastleGalleryItems } from './gallery/windsor-castle';
+import { stPaulsCathedralGalleryItems } from './gallery/st-pauls-cathedral';
+import { sevenSistersGalleryItems } from './gallery/seven-sisters';
 import { scotlandGalleryItems } from './gallery/scotland';
 import { silverstoneGalleryItems } from './gallery/silverstone';
 
@@ -44,7 +46,7 @@ export const ALBUMS: Album[] = [
     key: 'london',
     name: 'London',
     when: 'Dec 2025',
-    cover: 7,
+    cover: 4, // was 7; three moved photos sat before it
     items: londonGalleryItems,
   },
   {
@@ -53,6 +55,20 @@ export const ALBUMS: Album[] = [
     when: 'Dec 2025',
     cover: 5,
     items: windsorCastleGalleryItems,
+  },
+  {
+    key: 'st-pauls-cathedral',
+    name: "St Paul's Cathedral",
+    when: 'Dec 2025',
+    cover: 3, // the old photo 12, after it moved to the top
+    items: stPaulsCathedralGalleryItems,
+  },
+  {
+    key: 'seven-sisters',
+    name: 'Seven Sisters',
+    when: 'May 2026',
+    cover: 8,
+    items: sevenSistersGalleryItems,
   },
   {
     key: 'scotland',

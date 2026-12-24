@@ -10,6 +10,8 @@ import { CarouselCardItem } from '../../../../data/types';
 const ratio = (p: CarouselCardItem) => p.photo?.aspectRatio || 1.5;
 const thumb = (p: CarouselCardItem) => p.photo?.thumbnail || p.image;
 const alt = (p: CarouselCardItem, a: Album) => p.alt ?? a.name;
+// Photo numbers on the tiles are a local aid for picking photos; they never show on the live site.
+const IS_LOCAL = window.location.hostname === 'localhost';
 const count = (a: Album) => `${a.when}, ${a.items.length} photos`;
 
 function Viewer({ album, n, closing }: { album: Album; n: number; closing: boolean }) {
@@ -162,7 +164,7 @@ function AlbumSheet({ albums }: { albums: Album[] }) {
                   type="button"
                   className="album-tile"
                   aria-label={`Open ${album.name} photo ${i + 1}`}
-                  data-n={i + 1}
+                  data-n={IS_LOCAL ? i + 1 : undefined}
                   style={{
                     aspectRatio: String(ratio(p)),
                     flexGrow: ratio(p) * 100,
