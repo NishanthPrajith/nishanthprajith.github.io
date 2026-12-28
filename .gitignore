@@ -24,3 +24,6 @@ yarn-error.log*
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# local planning notes
+.scratch/portfolio-redesign/
