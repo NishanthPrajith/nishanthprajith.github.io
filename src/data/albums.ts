@@ -8,6 +8,11 @@ import { londonGalleryItems } from './gallery/london';
 import { windsorCastleGalleryItems } from './gallery/windsor-castle';
 import { stPaulsCathedralGalleryItems } from './gallery/st-pauls-cathedral';
 import { sevenSistersGalleryItems } from './gallery/seven-sisters';
+import { portugalGalleryItems } from './gallery/portugal';
+import { duomoDiMilanoGalleryItems } from './gallery/duomo-di-milano';
+import { londonChristmasGalleryItems } from './gallery/london-christmas';
+import { milanGalleryItems } from './gallery/milan';
+import { sforzescoCastleGalleryItems } from './gallery/sforzesco-castle';
 import { scotlandGalleryItems } from './gallery/scotland';
 import { silverstoneGalleryItems } from './gallery/silverstone';
 
@@ -23,6 +28,13 @@ export type Album = {
 // Adding an album is one entry here. Covers and dates are placeholders (ticket 04).
 export const ALBUMS: Album[] = [
   {
+    key: 'duomo-di-milano',
+    name: 'Duomo di Milano',
+    when: 'Nov 2026',
+    cover: 27,
+    items: duomoDiMilanoGalleryItems,
+  },
+  {
     key: 'paris',
     name: 'Paris',
     when: 'Aug 2026',
@@ -36,11 +48,25 @@ export const ALBUMS: Album[] = [
     ],
   },
   {
+    key: 'milan',
+    name: 'Milan',
+    when: 'Nov 2026',
+    cover: 2,
+    items: milanGalleryItems,
+  },
+  {
     key: 'versailles',
     name: 'Versailles',
     when: 'Aug 2026',
     cover: 24,
     items: versaillesGalleryItems,
+  },
+  {
+    key: 'portugal',
+    name: 'Portugal',
+    when: 'Oct 2026',
+    cover: 26, // was 27; one dropped photo sits before it
+    items: portugalGalleryItems,
   },
   {
     key: 'london',
@@ -83,5 +109,20 @@ export const ALBUMS: Album[] = [
     when: 'Jul 2026',
     cover: 2,
     items: silverstoneGalleryItems,
+  },
+  {
+    key: 'sforzesco-castle',
+    name: 'Sforzesco Castle',
+    when: 'Nov 2026',
+    cover: 31,
+    coverPosition: '50% 25%',
+    items: sforzescoCastleGalleryItems,
+  },
+  {
+    key: 'london-christmas',
+    name: 'London Christmas',
+    when: 'Dec 2026',
+    cover: 3,
+    items: londonChristmasGalleryItems,
   },
 ];
