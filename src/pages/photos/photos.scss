@@ -1,0 +1,388 @@
+// White, quiet chrome and very large photos.
+.photos-page {
+  display: grid;
+  position: relative;
+  grid-template-columns: 14rem 1fr;
+  min-height: 100vh;
+  padding-right: 3rem;
+  font-size: 0.95rem;
+
+  a {
+    color: #8a929c;
+    text-decoration: none;
+    &:hover,
+    &.on {
+      color: var(--ink);
+    }
+  }
+  aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-sizing: border-box;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+    line-height: 1.4;
+  }
+  .photos-menu-wrap,
+  .photos-nav-panel {
+    display: contents;
+  }
+  .photos-menu {
+    display: none;
+  }
+  .photos-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .photos-nav ul {
+    margin: 0.25rem 0 0;
+    padding: 0 0 0 0.75rem;
+    list-style: none;
+    font-size: 0.85rem;
+  }
+  .photos-logo {
+    position: fixed;
+    z-index: 3;
+    top: 1.5rem;
+    left: 1rem;
+    width: 1.485rem;
+    height: 2.7rem;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    &:hover {
+      opacity: 1;
+    }
+  }
+  main {
+    min-width: 0;
+    padding: 3rem 10% 6rem;
+  }
+  .album-tile {
+    display: block;
+    width: 100%;
+    border-radius: 0;
+  }
+  .photo-wrap {
+    position: relative;
+  }
+  .tile-info {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .tile-info svg,
+  .tile-info path {
+    color: #fff;
+    stroke: #fff;
+  }
+  .tile-details {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 3.25rem;
+    margin: 0;
+    padding: 0.7rem 0.95rem;
+    border-radius: 18px;
+    color: #fff;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: right;
+    white-space: pre-line;
+  }
+  .masonry {
+    gap: 1.25rem;
+  }
+}
+// Seven dashes at the right edge; --w (0 to 1, set on scroll) lengthens and darkens the ones near the position.
+.scroll-ticks {
+  position: fixed;
+  top: 50%;
+  right: 1rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  i {
+    --w: 0;
+    display: block;
+    width: 2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+    // Scaled from the right edge, easing is done in script, so only transform and opacity change.
+    transform-origin: right;
+    transform: scaleX(calc(0.35 + 0.65 * var(--w)));
+    opacity: calc(0.15 + 0.85 * var(--w));
+    will-change: transform, opacity;
+  }
+}
+
+.photos-feed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rem;
+
+  // Landscapes fill the column; portraits stop at the height of the screen.
+  .photo-wrap {
+    width: min(100%, calc((100vh - 8rem) * var(--ar)));
+  }
+}
+
+// Covers keep their own shape; columns absorb the different heights.
+.photos-albums {
+  .masonry > div {
+    gap: 3rem;
+  }
+  a {
+    color: var(--ink);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.9rem;
+    background: #eef0f3;
+  }
+}
+
+// A light frosted pill: a soft grey thumb slides under the chosen icon.
+.photos-view {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 3;
+  display: flex;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: #e3e6ea;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &[data-view='grid']::before {
+    transform: translateX(2.25rem);
+  }
+
+  button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: #9aa3ab;
+    cursor: pointer;
+    transition: color 0.3s;
+    &[aria-pressed='true'] {
+      color: var(--ink);
+    }
+  }
+  // Outranks the site-wide svg colour, as with the info circle.
+  button svg {
+    color: inherit;
+    fill: currentColor;
+  }
+}
+
+// The viewer, white on this page. Doubled classes outrank the dark rules in gallery.scss.
+body.photos-open {
+  .sheet.sheet {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  // The close button matches the project pages: a frosted light circle with a dark cross.
+  .sheet .sheet-close.sheet-close {
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 3rem;
+    height: 3rem;
+    background: color-mix(in srgb, var(--black-color) 10%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--black-color);
+    transition: all 0.2s ease;
+    &:hover {
+      background: color-mix(in srgb, var(--black-color) 8%, var(--white-color));
+    }
+    &:active {
+      transform: scale(0.94);
+    }
+    svg {
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+    svg,
+    path {
+      color: var(--black-color);
+      stroke: var(--black-color);
+    }
+  }
+  .viewer-nav {
+    color: var(--grey);
+  }
+  .viewer-photo {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .viewer-caption,
+  .viewer-caption span {
+    color: var(--grey);
+  }
+}
+
+@media (max-width: 700px) {
+  .scroll-ticks {
+    display: none;
+  }
+  .photos-page {
+    display: block;
+    padding: 0 0.75rem;
+
+    aside {
+      position: static;
+      height: auto;
+      padding: 4.5rem 0 0;
+    }
+    // One frosted pill at the bottom left; the list grows up out of it, items fading in one after another.
+    .photos-menu-wrap {
+      position: fixed;
+      left: 0.75rem;
+      bottom: 1.5rem;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      border-radius: 1.4rem;
+      // The same frosted white as the feed/grid pill.
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+    }
+    .photos-nav-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      // Closed, the list must not set the pill's width: it hugs its text, so "Italy" gets a small pill.
+      contain: inline-size;
+      transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.45s;
+    }
+    .is-open .photos-nav-panel {
+      contain: none;
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+    .photos-nav {
+      min-height: 0;
+      max-height: 60dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      // The list is taller than the row while it grows, which would flash a scrollbar; it still scrolls, just unseen.
+      scrollbar-width: none;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      padding: 0 1.1rem;
+      gap: 0;
+      // Spacing as margins, so the closed list can collapse to nothing.
+      > div {
+        margin-top: 1rem;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+      }
+      > div:last-child {
+        margin-bottom: 0.5rem;
+      }
+    }
+    .is-open .photos-nav > div {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.4s ease-out calc(0.08s + var(--i, 0) * 0.04s),
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(0.08s + var(--i, 0) * 0.04s);
+    }
+    .photos-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      height: 2.75rem;
+      padding: 0 1.1rem;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+      svg {
+        color: inherit;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      &[aria-expanded='true'] svg {
+        transform: rotate(180deg);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .photos-nav-panel,
+      .photos-nav > div,
+      .photos-menu svg {
+        transition: none;
+      }
+    }
+    .photos-logo {
+      position: absolute;
+      top: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    main {
+      padding: 1.5rem 0 6rem;
+    }
+    .masonry,
+    .masonry > div {
+      gap: 0.6rem;
+    }
+  }
+  .photos-feed {
+    gap: 2.5rem;
+  }
+  .photos-page .photos-albums .masonry > div {
+    gap: 2rem;
+  }
+}
+
+// The dashes replace the browser scrollbar here, gutter included. The class is set on <body>, so the root looks for it.
+html:has(body.photos-open) {
+  scrollbar-width: none;
+  scrollbar-gutter: auto;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

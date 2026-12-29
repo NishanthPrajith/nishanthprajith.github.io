@@ -77,6 +77,7 @@ export const COPY = {
     website: 'View website',
     previousPhoto: 'Previous photo',
     nextPhoto: 'Next photo',
+    photoInfo: 'Camera details',
   },
   site: {
     title: 'Nishanth Prajith | Software Engineer',
