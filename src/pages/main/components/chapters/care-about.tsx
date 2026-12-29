@@ -1,4 +1,5 @@
 import { ReactNode, useId } from 'react';
+import { ALBUMS } from '../../../../data/albums';
 import { COPY } from '../../../../data/copy';
 
 function Pitch() {
@@ -19,12 +20,16 @@ function Pitch() {
   );
 }
 
+// The photography hover shows the Paris album cover, so it follows the cover setting.
+const paris = ALBUMS.find((a) => a.key === 'paris')!;
+const parisCover = paris.items[paris.cover - 1].photo!.thumbnail;
+
 // Placeholder artefacts for the owner to replace.
 const ARTEFACTS: Record<string, { image?: string; node?: ReactNode; bg?: string }> = {
   coding: { image: '/images/car-detection-app/car-detection.jpg', bg: '#D7191E' },
   F1: { image: '/photos/british-grand-prix/thumbs/silverstone-7.jpg' },
   football: { node: <Pitch /> },
-  photography: { image: '/photos/scotland/thumbs/scotland-10.jpg' },
+  photography: { image: parisCover },
   design: {
     node: (
       <span className="artefact-type">

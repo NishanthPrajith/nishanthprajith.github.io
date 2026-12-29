@@ -7,26 +7,23 @@
   text-align: center;
 }
 
-// Albums sit in one horizontal rail, full viewport width. Padding lets the first and last card scroll to the centre.
+// A free-scrolling row of photos at one height and their own shapes, full viewport width (after molly.studio).
 .gallery {
-  --card: min(78vw, 420px);
   width: 100vw;
   margin: 3rem 0 1rem calc(50% - 50vw);
 }
-
 .gallery-rail {
   display: flex;
-  gap: 1.5rem;
+  gap: 1rem;
   list-style: none;
   margin: 0;
   width: 100%;
   box-sizing: border-box;
-  // First card lines up with the text column on the left; the last one can still scroll to the centre.
-  padding: 1rem calc(50vw - var(--card) / 2) 2rem max(1.5rem, calc(50vw - var(--column, 580px) / 2));
+  // First photo lines up with the text column on the left.
+  padding: 1rem 1.5rem 2rem max(1.5rem, calc(50vw - var(--column, 580px) / 2));
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 
@@ -36,45 +33,56 @@
 
   li {
     flex: none;
-    width: var(--card);
-    scroll-snap-align: center;
   }
 }
 
 .gallery-card {
   display: block;
-  width: 100%;
+  height: min(360px, calc((100vw - 3rem) / var(--widest, 1.5)));
   padding: 0;
   border: 0;
-  background: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #eef0f3;
   cursor: pointer;
-  font: inherit;
-  text-align: left;
 
   img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 100%;
     object-fit: cover;
-    border-radius: var(--media-radius, 15px);
-    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.1), 0 22px 40px -26px rgba(13, 30, 255, 0.4);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  &:hover img {
-    transform: translateY(-4px);
+}
+
+.masonry {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+
+  > div {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
   }
-  span {
-    display: block;
-    margin-top: 1.1rem;
-    font-size: 1.05rem;
-    color: var(--ink);
+}
+
+.gallery-all {
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1);
+
+  &:hover {
+    transform: translateY(-2px);
   }
-  em {
-    display: block;
-    margin-top: 0.15rem;
-    font-style: normal;
-    color: var(--grey);
-    font-size: 0.85rem;
+  &:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
   }
 }
 
@@ -113,8 +121,8 @@
   background: #eef0f3;
   cursor: zoom-in;
 
-  // Photo number, so a photo can be named ("paris 12") when picking which to keep.
-  &::after {
+  // Photo number (local only, see IS_LOCAL), so a photo can be named ("paris 12") when picking which to keep.
+  &[data-n]::after {
     content: attr(data-n);
     position: absolute;
     left: 0.5rem;
@@ -161,6 +169,9 @@
 body .sheet.is-closing {
   animation: viewer-backdrop-out 0.36s ease-out both;
   .viewer-caption,
+  .viewer-nav,
+  .viewer-info,
+  .viewer-details,
   .sheet-close {
     animation: viewer-chrome-out 0.2s ease-out both;
   }
@@ -193,6 +204,40 @@ body .sheet.is-closing {
     font-weight: inherit;
   }
 }
+.viewer-nav {
+  position: absolute;
+  top: calc(50% - 1.25rem);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+
+  // A site-wide svg colour would otherwise leave the arrows dark grey on the dark backdrop.
+  svg,
+  path {
+    color: inherit;
+    stroke: currentColor;
+  }
+}
+.viewer-prev {
+  left: 1rem;
+}
+.viewer-next {
+  right: 1rem;
+}
+// Phones have no room beside the photo: the arrows go to the bottom corners.
+@media (max-width: 800px) {
+  .viewer-nav {
+    top: auto;
+    bottom: 1.25rem;
+  }
+}
 .viewer-stage {
   display: flex;
   flex-direction: column;
@@ -204,7 +249,7 @@ body .sheet.is-closing {
 .viewer-photo {
   position: relative;
   aspect-ratio: var(--ar, 1.5);
-  height: calc(min(calc(100dvh - 14rem), calc((100vw - 9rem) / var(--ar, 1.5))) * 0.8);
+  height: min(calc(100dvh - 14rem), calc((100vw - 9rem) / var(--ar, 1.5)));
   border-radius: var(--media-radius, 15px);
   overflow: hidden;
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
@@ -242,14 +287,132 @@ body .sheet.is-closing {
     color: #fff;
   }
 }
+// Camera details sit behind a button in the photo's bottom right corner: a small frosted circle
+// (after the iPhone photo editor). The glass takes its colour from the photo behind.
+.viewer-glass,
+.viewer-details {
+  background: rgba(0, 0, 0, 0.36);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+.viewer .viewer-info {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+.viewer-glass {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+}
+// Outranks the site-wide svg colour, which would leave the icon grey.
+.viewer .viewer-glass svg,
+.viewer .viewer-glass path {
+  color: #fff;
+  stroke: #fff;
+}
+.viewer .viewer-details {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 3.25rem;
+  z-index: 1;
+  margin: 0;
+  padding: 0.7rem 0.95rem;
+  border-radius: 18px;
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: right;
+  white-space: pre-line;
+}
+
 @media (max-width: 800px) {
   .viewer-stage {
     max-width: calc(100% - 2rem);
   }
   .viewer-photo {
-    height: calc(min(calc(100dvh - 13rem), calc((100vw - 2rem) / var(--ar, 1.5))) * 0.8);
+    height: min(calc(100dvh - 13rem), calc((100vw - 2rem) / var(--ar, 1.5)));
   }
   }
+
+// Every photo in a row along the bottom, after Apple Photos: the current one is bigger and fully lit.
+.viewer-strip {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: min(calc(100% - 12rem), 52rem);
+  height: 3.5rem;
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  i {
+    flex: none;
+    width: 50%;
+  }
+  button {
+    flex: none;
+    height: 2.25rem;
+    aspect-ratio: var(--ar, 1.5);
+    max-width: 4.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    background: none;
+    opacity: 0.55;
+    cursor: pointer;
+    transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+    &:hover {
+      opacity: 0.85;
+    }
+    &[aria-current='true'] {
+      height: 3.25rem;
+      opacity: 1;
+    }
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+// Room for the strip under the caption: the photo sits high, about 5rem from the top and 10rem from the bottom.
+.viewer.has-strip {
+  box-sizing: border-box;
+  padding-bottom: 5rem;
+}
+.viewer.has-strip .viewer-nav {
+  top: calc(50% - 3.75rem); // level with the photo, which sits 2.5rem above centre
+}
+.viewer.has-strip .viewer-photo {
+  height: min(calc(100dvh - 15rem), calc((100vw - 9rem) / var(--ar, 1.5)));
+}
+// Phones keep the arrows at the bottom corners instead.
+@media (max-width: 800px) {
+  .viewer-strip {
+    display: none;
+  }
+}
 
 @keyframes gallery-hang {
   from {

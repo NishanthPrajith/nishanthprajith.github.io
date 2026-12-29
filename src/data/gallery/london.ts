@@ -32,36 +32,6 @@ export const londonGalleryItems: CarouselCardItem[] = [
     group: 'London, UK',
   },
   {
-    id: 'london-14',
-    title: 'Focus: f/7.1, Focal Length: 28.8mm, Shutter Speed: 1/1400s',
-    image: '/photos/london/london-14.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-14.jpg',
-      aspectRatio: 0.6667,
-    },
-    group: 'London, UK',
-  },
-  {
-    id: 'london-15',
-    title: 'Focus: f/5.6, Focal Length: 15mm, Shutter Speed: 1/950s',
-    image: '/photos/london/london-15.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-15.jpg',
-      aspectRatio: 1.5,
-    },
-    group: 'London, UK',
-  },
-  {
-    id: 'london-16',
-    title: 'Focus: f/5, Focal Length: 31.4mm, Shutter Speed: 1/680s',
-    image: '/photos/london/london-16.jpg',
-    photo: {
-      thumbnail: '/photos/london/thumbs/london-16.jpg',
-      aspectRatio: 1.5,
-    },
-    group: 'London, UK',
-  },
-  {
     id: 'london-17',
     title: 'Focus: f/5.6, Focal Length: 24.2mm, Shutter Speed: 1/640s',
     image: '/photos/london/london-17.jpg',
