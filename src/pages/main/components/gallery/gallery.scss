@@ -37,6 +37,7 @@
 }
 
 .gallery-card {
+  position: relative;
   display: block;
   height: min(360px, calc((100vw - 3rem) / var(--widest, 1.5)));
   padding: 0;
@@ -51,6 +52,17 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+}
+
+// The full-size file over its thumbnail: invisible until loaded, then fades in.
+.tile-full {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  &.is-loaded {
+    opacity: 1;
   }
 }
 
@@ -289,11 +301,16 @@ body .sheet.is-closing {
 }
 // Camera details sit behind a button in the photo's bottom right corner: a small frosted circle
 // (after the iPhone photo editor). The glass takes its colour from the photo behind.
+.viewer-glass svg {
+  // Keeps the white mark readable when the glass sits over a bright sky.
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.35));
+}
 .viewer-glass,
 .viewer-details {
-  background: rgba(0, 0, 0, 0.36);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  // Light frosted glass, after the "Get the Door" pill: it picks up the photo's colours and stays soft.
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(36px) saturate(160%);
+  backdrop-filter: blur(36px) saturate(160%);
 }
 .viewer .viewer-info {
   position: absolute;
@@ -411,6 +428,27 @@ body .sheet.is-closing {
 @media (max-width: 800px) {
   .viewer-strip {
     display: none;
+  }
+}
+
+// A smaller info circle on phones, where photos are small.
+@media (max-width: 700px) {
+  .viewer-glass {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .viewer-glass svg {
+    width: 12px;
+    height: 12px;
+  }
+  .viewer .viewer-info {
+    right: 0.5rem;
+    bottom: 0.5rem;
+  }
+  .viewer .viewer-details {
+    right: 0.5rem;
+    bottom: 2.4rem;
+    font-size: 0.75rem;
   }
 }
 

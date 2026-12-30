@@ -48,7 +48,7 @@ if git diff --cached --quiet; then
   exit 0
 fi
 
-git commit -m "Deploy $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+git commit --author="Nishanth Prajith <nishanth.prajith@gmail.com>" -m "Deploy $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 git push origin "$BRANCH"
 
 echo "Deploy complete."
