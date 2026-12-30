@@ -358,18 +358,19 @@ export default function Gallery({ albums = ALBUMS }: { albums?: Album[] }) {
                 style={{ aspectRatio: String(ratio(cover)) }}
                 onClick={() => open('photo', String(i + 1))}
               >
-                <img
-                  loading="lazy"
-                  src={thumb(cover)}
-                  // A wide photo is shown larger than its thumbnail on sharp screens.
-                  srcSet={ratio(cover) > 1 ? `${thumb(cover)} 800w, ${cover.image} 2000w` : undefined}
-                  sizes="(max-width: 700px) 100vw, 540px"
-                  alt={alt(cover, a)}
-                  onError={(e) => {
-                    e.currentTarget.removeAttribute('srcset');
-                    e.currentTarget.src = thumb(cover);
-                  }}
-                />
+                <img loading="lazy" src={thumb(cover)} alt={alt(cover, a)} />
+                {/* A wide photo is shown larger than its thumbnail: the full-size file fades in over it once loaded. */}
+                {ratio(cover) > 1 && (
+                  <img
+                    className="tile-full"
+                    loading="lazy"
+                    src={cover.image}
+                    alt=""
+                    aria-hidden="true"
+                    onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
+                    onError={(e) => e.currentTarget.remove()}
+                  />
+                )}
               </button>
             </li>
           );

@@ -156,18 +156,19 @@ export default function PhotosPage() {
         // On a phone the photos stay in place: no expanded viewer.
         onClick={narrow ? undefined : () => open('photo', String(i + 1))}
       >
-        <img
-          loading="lazy"
-          src={thumb(p)}
-          // The feed is near full width, so let large screens take the full-size file.
-          srcSet={grid ? undefined : `${thumb(p)} 800w, ${p.image} 2000w`}
-          sizes="(max-width: 700px) 100vw, 75vw"
-          alt={p.alt ?? p.group ?? title}
-          onError={(e) => {
-            e.currentTarget.removeAttribute('srcset');
-            e.currentTarget.src = thumb(p);
-          }}
-        />
+        <img loading="lazy" src={thumb(p)} alt={p.alt ?? p.group ?? title} />
+        {/* The feed is near full width: the full-size file fades in over the thumbnail once it has loaded. */}
+        {!grid && (
+          <img
+            className="tile-full"
+            loading="lazy"
+            src={p.image}
+            alt=""
+            aria-hidden="true"
+            onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
+            onError={(e) => e.currentTarget.remove()}
+          />
+        )}
       </button>
       {/* Some photos only carry a place name as their title: nothing to show for those. */}
       {p.title.includes('Focal Length') && (

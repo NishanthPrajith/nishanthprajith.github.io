@@ -260,6 +260,15 @@ body.photos-open {
 }
 
 @media (max-width: 700px) {
+  .photos-page .tile-info {
+    right: 0.5rem;
+    bottom: 0.5rem;
+  }
+  .photos-page .tile-details {
+    right: 0.5rem;
+    bottom: 2.4rem;
+    font-size: 0.75rem;
+  }
   .scroll-ticks {
     display: none;
   }
